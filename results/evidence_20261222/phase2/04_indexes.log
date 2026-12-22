@@ -1,0 +1,105 @@
+﻿
+Session modifiÚe.
+
+
+Session modifiÚe.
+
+
+ProcÚdure PL/SQL terminÚe avec succÞs.
+
+
+INDEX_NAME
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+UNIQUENES TABLESPACE_NAME
+--------- ------------------------------
+PK_CATEGORIES
+CATEGORIES
+UNIQUE	  TS_ECOM_INDEX
+
+UQ_CATEGORIES_NOM
+CATEGORIES
+UNIQUE	  TS_ECOM_INDEX
+
+INDEX_NAME
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+UNIQUENES TABLESPACE_NAME
+--------- ------------------------------
+
+PK_CLIENTS
+CLIENTS
+UNIQUE	  TS_ECOM_INDEX
+
+UQ_CLIENTS_EMAIL
+CLIENTS
+
+INDEX_NAME
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+UNIQUENES TABLESPACE_NAME
+--------- ------------------------------
+UNIQUE	  TS_ECOM_INDEX
+
+IX_COMMANDES_CLIENT
+COMMANDES
+NONUNIQUE TS_ECOM_INDEX
+
+PK_COMMANDES
+
+INDEX_NAME
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+UNIQUENES TABLESPACE_NAME
+--------- ------------------------------
+COMMANDES
+UNIQUE	  TS_ECOM_INDEX
+
+IX_LIGNES_PRODUIT
+LIGNES_COMMANDE
+NONUNIQUE TS_ECOM_INDEX
+
+
+INDEX_NAME
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+UNIQUENES TABLESPACE_NAME
+--------- ------------------------------
+PK_LIGNES
+LIGNES_COMMANDE
+UNIQUE	  TS_ECOM_INDEX
+
+UQ_LIGNE_CMD_PROD
+LIGNES_COMMANDE
+UNIQUE	  TS_ECOM_INDEX
+
+INDEX_NAME
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+UNIQUENES TABLESPACE_NAME
+--------- ------------------------------
+
+IX_PRODUITS_CATEGORIE
+PRODUITS
+NONUNIQUE TS_ECOM_INDEX
+
+PK_PRODUITS
+PRODUITS
+
+INDEX_NAME
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+UNIQUENES TABLESPACE_NAME
+--------- ------------------------------
+UNIQUE	  TS_ECOM_INDEX
+
+
+11 lignes sÚlectionnÚes.
+

@@ -1,0 +1,90 @@
+
+Procédure PL/SQL terminée avec succès.
+
+
+Utilisateur créé.
+
+
+Session modifiée.
+
+
+Table créée.
+
+
+20000 lignes créées.
+
+
+Validation effectuée.
+
+
+Table créée.
+
+
+200000 lignes créées.
+
+
+Validation effectuée.
+
+
+Index créé.
+
+
+Table créée.
+
+
+200000 lignes créées.
+
+
+Validation effectuée.
+
+
+Index créé.
+
+
+Index créé.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+INDEX_NAME                                                                                                                       STATUS
+-------------------------------------------------------------------------------------------------------------------------------- --------
+CLIENT_KEYS
+PK_BENCH_CLIENTS                                                                                                                 VALID
+
+ORDERS_A
+IX_BENCH_CLIENT_A                                                                                                                VALID
+
+ORDERS_A
+PK_BENCH_ORDER_A                                                                                                                 VALID
+
+ORDERS_B
+IX_BENCH_CLIENT_B                                                                                                                VALID
+
+ORDERS_B
+IX_BENCH_COMPOSITE_B                                                                                                             VALID
+
+ORDERS_B
+PK_BENCH_ORDER_B                                                                                                                 VALID
+
+
+6 lignes sélectionnées.
+
+
+SEGMENT_NAME                                                                                                                     SEGMENT_TYPE               MB
+-------------------------------------------------------------------------------------------------------------------------------- ------------------ ----------
+IX_BENCH_CLIENT_A                                                                                                                INDEX                       4
+IX_BENCH_CLIENT_B                                                                                                                INDEX                       4
+IX_BENCH_COMPOSITE_B                                                                                                             INDEX                       7
+PK_BENCH_CLIENTS                                                                                                                 INDEX                    .438
+PK_BENCH_ORDER_A                                                                                                                 INDEX                       4
+PK_BENCH_ORDER_B                                                                                                                 INDEX                       4
+CLIENT_KEYS                                                                                                                      TABLE                    .313
+ORDERS_A                                                                                                                         TABLE                       7
+ORDERS_B                                                                                                                         TABLE                       7
+
+9 lignes sélectionnées.
+
+COST_SETUP_PASS

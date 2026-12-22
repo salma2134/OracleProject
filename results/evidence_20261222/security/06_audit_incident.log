@@ -1,0 +1,77 @@
+
+Procédure PL/SQL terminée avec succès.
+
+
+Procédure PL/SQL terminée avec succès.
+
+=== Replay November 2025 incident on isolated lab ===
+
+15135 lignes supprimées.
+
+
+5045 lignes supprimées.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+Validation effectuée.
+
+LAB_INCIDENT_COMMITTED
+=== Audited price update, rolled back ===
+
+Procédure PL/SQL terminée avec succès.
+
+
+1 ligne mise à jour.
+
+
+Annulation (rollback) effectuée.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+EVENT_TIMESTAMP                                                             DBUSERNAME         USERHOST                           ACTION_NAME  OBJECT_NAME          RETURN_CODE UNIFIED_AUDIT_POLICIES
+--------------------------------------------------------------------------- ------------------ ---------------------------------- ------------ -------------------- ----------- ----------------------------------------
+22/12/26 16:07:45,868000                                                    SYS                WORKGROUP\DESKTOP-AL57IKE          DELETE       LIGNES_COMMANDE                0 ECOM_DELETE_SENSITIVE
+22/12/26 16:07:45,962000                                                    SYS                WORKGROUP\DESKTOP-AL57IKE          DELETE       COMMANDES                      0 ECOM_DELETE_SENSITIVE
+22/12/26 16:07:46,040000                                                    SYS                WORKGROUP\DESKTOP-AL57IKE          UPDATE       PRODUITS                       0 ECOM_UPDATE_PRICE
+
+3 lignes sélectionnées.
+
+
+ACTION_NAME  OBJECT_NAME          SQL_TEXT
+------------ -------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------
+DELETE       LIGNES_COMMANDE      DELETE FROM ECOM_AUDIT_LAB.LIGNES_COMMANDE
+                                  WHERE commande_id IN (
+                                   SELECT commande_id FROM ECOM_AUDIT_LAB.COMMANDES
+                                   WHERE date_commande>=TIMESTAMP '2025-11-01 00:00:00'
+                                     AND date_commande<TIMESTAMP '2025-12-01 00:00:00'
+                                  )
+
+DELETE       COMMANDES            DELETE FROM ECOM_AUDIT_LAB.COMMANDES
+                                  WHERE date_commande>=TIMESTAMP '2025-11-01 00:00:00'
+                                  AND date_commande<TIMESTAMP '2025-12-01 00:00:00'
+
+UPDATE       PRODUITS             UPDATE ECOM_AUDIT_LAB.PRODUITS SET prix_courant=prix_courant+1 WHERE produit_id=:target_product
+
+3 lignes sélectionnées.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+OBJECT_NAME               TOTAL
+-------------------- ----------
+MAIN_ORDERS              200000
+MAIN_LINES               600000
+LAB_ORDERS               194955
+LAB_LINES                584865
+
+4 lignes sélectionnées.
+
+INCIDENT_AUDIT_PASS

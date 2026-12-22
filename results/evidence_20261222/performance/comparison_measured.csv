@@ -1,0 +1,13 @@
+case,variant,median_ms,median_buffer_gets,rows_processed,gain_time_pct_vs_baseline
+R1_GROS,baseline,0.881,59,20,0.00
+R1_TYPIQUE,baseline,0.220,18,5,0.00
+R2_1_MOIS,baseline,140.997,3181,30,0.00
+R2_12_MOIS,baseline,282.742,3181,360,0.00
+R3_3_MOIS,baseline,136.953,3173,10,0.00
+R1_GROS,index,1.106,615,20,-25.54
+R1_TYPIQUE,index,0.215,18,5,2.27
+R2_1_MOIS,index,146.772,3181,30,-4.10
+R2_12_MOIS,index,307.597,3181,360,-8.79
+R3_3_MOIS,index,141.042,3173,10,-2.99
+R1_GROS,rewrite,0.225,72,20,74.46
+R1_TYPIQUE,rewrite,0.134,18,5,39.09

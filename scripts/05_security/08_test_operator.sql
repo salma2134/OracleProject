@@ -1,0 +1,55 @@
+WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET ECHO OFF
+SET VERIFY OFF
+SET FEEDBACK ON
+SET SERVEROUTPUT ON SIZE UNLIMITED
+SET LINESIZE 240
+SET PAGESIZE 100
+SET TRIMSPOOL ON
+SET SQLBLANKLINES ON
+SET DEFINE OFF
+
+
+-- Connect directly as ECOM_OPERATEUR@ECOM_PDB; not SYSDBA.
+SPOOL results/logs/security/11_operator_test.log
+SHOW USER
+SHOW CON_NAME
+VARIABLE safe_rows NUMBER
+DECLARE
+ cur SYS_REFCURSOR;
+ id NUMBER;
+ cnt NUMBER:=0;
+ allowed_but_unexpected BOOLEAN:=FALSE;
+ test_input VARCHAR2(100):=q'[' OR '1'='1]';
+BEGIN
+ IF SYS_CONTEXT('USERENV','SESSION_USER')<>'ECOM_OPERATEUR' OR SYS_CONTEXT('USERENV','CON_NAME')<>'ORCLPDB' THEN
+  RAISE_APPLICATION_ERROR(-20373,'Run as operator account in ORCLPDB');
+ END IF;
+ ECOM_OWNER.RECHERCHER_CLIENTS(test_input,cur);
+ LOOP
+  FETCH cur INTO id;
+  EXIT WHEN cur%NOTFOUND;
+  cnt:=cnt+1;
+ END LOOP;
+ CLOSE cur;
+ :safe_rows:=cnt;
+ IF cnt<>0 THEN RAISE_APPLICATION_ERROR(-20374,'Operator search unexpectedly returned clients'); END IF;
+ -- An anonymous block checks the lab procedure is not executable by the operator.
+ BEGIN
+  EXECUTE IMMEDIATE 'BEGIN ECOM_AUDIT_LAB.RECHERCHER_CLIENTS_VULN(:p,:c); END;' USING IN 'NO_MATCH',OUT cur;
+  allowed_but_unexpected:=TRUE;
+ EXCEPTION WHEN OTHERS THEN
+  IF SQLCODE NOT IN (-6550,-1031) THEN RAISE; END IF;
+  DBMS_OUTPUT.PUT_LINE('PASS: lab procedure unavailable: '||SQLERRM);
+ END;
+ IF allowed_but_unexpected THEN
+  IF cur%ISOPEN THEN CLOSE cur; END IF;
+  RAISE_APPLICATION_ERROR(-20375,'FAIL: operator executed lab procedure');
+ END IF;
+END;
+/
+SELECT :safe_rows AS corrected_search_rows FROM dual;
+PROMPT OPERATOR_SECURE_SEARCH_PASS
+SPOOL OFF
+EXIT SUCCESS

@@ -1,0 +1,21 @@
+USER est "ECOM_REPORTING"
+
+CON_NAME
+------------------------------
+ORCLPDB
+PASS: direct CLIENTS read denied: ORA-00942: Table ou vue inexistante
+
+Procédure PL/SQL terminée avec succès.
+
+
+REGION                                                                           NB_CLIENTS
+-------------------------------------------------------------------------------- ----------
+Casablanca-Settat                                                                      4000
+Fes-Meknes                                                                             4000
+Marrakech-Safi                                                                         4000
+Rabat-Sale-Kenitra                                                                     4000
+Tanger-Tetouan-Al Hoceima                                                              4000
+
+5 lignes sélectionnées.
+
+REPORTING_PII_ACCESS_PASS

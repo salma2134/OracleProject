@@ -1,0 +1,32 @@
+
+Procédure PL/SQL terminée avec succès.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+10000 lignes créées.
+
+
+10000 lignes créées.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+Annulation (rollback) effectuée.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+RUN_TAG                                TESTED_LINES AUDIT_RECORDS SQL_TEXT_CHARS BIND_TEXT_CHARS
+-------------------------------------- ------------ ------------- -------------- ---------------
+ECOM_COST_20261222160751601000                10000             1            382              26
+
+1 ligne sélectionnée.
+
+
+Procédure PL/SQL terminée avec succès.
+
+AUDIT_COST_PASS

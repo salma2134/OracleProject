@@ -1,0 +1,89 @@
+=== Baseline preconditions and optimizer statistics ===
+
+Procédure PL/SQL terminée avec succès.
+
+
+BASELINE_STARTED
+---------------------------------------------------------------------------
+22/12/26 15:31:05.477000 +00:00
+
+1 ligne sélectionnée.
+
+
+NAME
+--------------------------------------------------------------------------------
+VALUE
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+sga_target
+0
+
+optimizer_features_enable
+19.1.0
+
+optimizer_mode
+ALL_ROWS
+
+pga_aggregate_target
+3394240512
+
+statistics_level
+TYPICAL
+
+
+5 lignes sélectionnées.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+TABLE_NAME                                                                                                                         NUM_ROWS LAST_ANALYZED
+-------------------------------------------------------------------------------------------------------------------------------- ---------- -------------------
+CATEGORIES                                                                                                                               30 2026-12-22 15:31:05
+CLIENTS                                                                                                                               20000 2026-12-22 15:31:05
+COMMANDES                                                                                                                            200000 2026-12-22 15:31:05
+LIGNES_COMMANDE                                                                                                                      600000 2026-12-22 15:31:05
+PRODUITS                                                                                                                               5000 2026-12-22 15:31:06
+
+5 lignes sélectionnées.
+
+
+INDEX_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME                                                                                                                       STATUS     NUM_ROWS
+-------------------------------------------------------------------------------------------------------------------------------- -------- ----------
+IX_COMMANDES_CLIENT
+COMMANDES                                                                                                                        VALID        200000
+
+IX_LIGNES_PRODUIT
+LIGNES_COMMANDE                                                                                                                  VALID        600000
+
+IX_PRODUITS_CATEGORIE
+PRODUITS                                                                                                                         VALID          5000
+
+PK_CATEGORIES
+CATEGORIES                                                                                                                       VALID            30
+
+PK_CLIENTS
+CLIENTS                                                                                                                          VALID         20000
+
+PK_COMMANDES
+COMMANDES                                                                                                                        VALID        200000
+
+PK_LIGNES
+LIGNES_COMMANDE                                                                                                                  VALID        600000
+
+PK_PRODUITS
+PRODUITS                                                                                                                         VALID          5000
+
+UQ_CATEGORIES_NOM
+CATEGORIES                                                                                                                       VALID            30
+
+UQ_CLIENTS_EMAIL
+CLIENTS                                                                                                                          VALID         20000
+
+UQ_LIGNE_CMD_PROD
+LIGNES_COMMANDE                                                                                                                  VALID        600000
+
+
+11 lignes sélectionnées.
+

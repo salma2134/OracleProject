@@ -1,0 +1,38 @@
+;;; 
+Import: Release 19.0.0.0.0 - Production on Mar. Déc. 22 15:10:08 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+;;; 
+Connecté à : Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+22-DÉC. -26 15:10:14.256: W-1 Le démarrage a duré 0 secondes
+22-DÉC. -26 15:10:14.372: W-1 Table maître "ECOM_RECOVERED"."SYS_IMPORT_SCHEMA_01" chargée/déchargée avec succès
+22-DÉC. -26 15:10:14.574: Démarrage de "ECOM_RECOVERED"."SYS_IMPORT_SCHEMA_01" : ECOM_RECOVERED/********@ECOM_PDB DIRECTORY=ECOM_BACKUP_DIR DUMPFILE=ecom_T0_2290710.dmp LOGFILE=recovery_final_2290710.log SCHEMAS=ECOM_OWNER REMAP_SCHEMA=ECOM_OWNER:ECOM_RECOVERED EXCLUDE=GRANT METRICS=YES LOGTIME=ALL 
+22-DÉC. -26 15:10:14.595: W-1 Traitement du type d'objet SCHEMA_EXPORT/PRE_SCHEMA/PROCACT_SCHEMA
+22-DÉC. -26 15:10:14.740: W-1      1 PROCACT_SCHEMA objets terminés en 0 secondes
+22-DÉC. -26 15:10:14.740: W-1 Traitement du type d'objet SCHEMA_EXPORT/SEQUENCE/SEQUENCE
+22-DÉC. -26 15:10:14.821: W-1      5 SEQUENCE objets terminés en 0 secondes
+22-DÉC. -26 15:10:14.821: W-1 Traitement du type d'objet SCHEMA_EXPORT/TABLE/TABLE
+22-DÉC. -26 15:10:15.169: W-1      5 TABLE objets terminés en 1 secondes
+22-DÉC. -26 15:10:15.173: W-1 Traitement du type d'objet SCHEMA_EXPORT/TABLE/TABLE_DATA
+22-DÉC. -26 15:10:15.271: W-1 . . import de "ECOM_RECOVERED"."CATEGORIES"               7.265 KB      30 lignes en 0 secondes à l'aide de direct_path
+22-DÉC. -26 15:10:15.327: W-1 . . import de "ECOM_RECOVERED"."CLIENTS"                  1.700 MB   20000 lignes en 0 secondes à l'aide de direct_path
+22-DÉC. -26 15:10:15.392: W-1 . . import de "ECOM_RECOVERED"."COMMANDES"                5.638 MB  200000 lignes en 0 secondes à l'aide de direct_path
+22-DÉC. -26 15:10:15.484: W-1 . . import de "ECOM_RECOVERED"."LIGNES_COMMANDE"          14.83 MB  600000 lignes en 0 secondes à l'aide de direct_path
+22-DÉC. -26 15:10:15.538: W-1 . . import de "ECOM_RECOVERED"."PRODUITS"                 165.6 KB    5000 lignes en 0 secondes à l'aide de direct_path
+22-DÉC. -26 15:10:15.541: W-1 Traitement du type d'objet SCHEMA_EXPORT/VIEW/VIEW
+22-DÉC. -26 15:10:15.700: W-1      2 VIEW objets terminés en 0 secondes
+22-DÉC. -26 15:10:15.716: W-1 Traitement du type d'objet SCHEMA_EXPORT/TABLE/INDEX/INDEX
+22-DÉC. -26 15:10:16.212: W-1      3 INDEX objets terminés en 1 secondes
+22-DÉC. -26 15:10:16.212: W-1 Traitement du type d'objet SCHEMA_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+22-DÉC. -26 15:10:17.183: W-1      13 CONSTRAINT objets terminés en 1 secondes
+22-DÉC. -26 15:10:17.184: W-1 Traitement du type d'objet SCHEMA_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+22-DÉC. -26 15:10:17.196: W-1      11 INDEX_STATISTICS objets terminés en 0 secondes
+22-DÉC. -26 15:10:17.196: W-1 Traitement du type d'objet SCHEMA_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+22-DÉC. -26 15:10:17.605: W-1      4 REF_CONSTRAINT objets terminés en 0 secondes
+22-DÉC. -26 15:10:17.605: W-1 Traitement du type d'objet SCHEMA_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+22-DÉC. -26 15:10:17.609: W-1      5 TABLE_STATISTICS objets terminés en 0 secondes
+22-DÉC. -26 15:10:17.609: W-1 Traitement du type d'objet SCHEMA_EXPORT/STATISTICS/MARKER
+22-DÉC. -26 15:10:18.256: W-1      1 MARKER objets terminés en 1 secondes
+22-DÉC. -26 15:10:18.288: W-1      5 SCHEMA_EXPORT/TABLE/TABLE_DATA objets terminés en 0 secondes
+22-DÉC. -26 15:10:18.288: L'exécution du travail "ECOM_RECOVERED"."SYS_IMPORT_SCHEMA_01" a abouti à Mar. Déc. 22 15:10:18 2026 elapsed 0 00:00:05

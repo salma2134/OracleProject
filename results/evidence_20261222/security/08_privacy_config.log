@@ -1,0 +1,63 @@
+=== Personal-data classification ===
+
+COLUMN_NAME          CLASSIFICATION
+-------------------- ------------------------------------
+CLIENT_ID            INDIRECT_IDENTIFIER
+NOM                  DIRECT_IDENTIFIER
+PRENOM               DIRECT_IDENTIFIER
+EMAIL                DIRECT_IDENTIFIER
+TELEPHONE            DIRECT_IDENTIFIER
+ADRESSE              DIRECT_IDENTIFIER
+VILLE                INDIRECT_IDENTIFIER
+REGION               INDIRECT_IDENTIFIER
+
+8 lignes sélectionnées.
+
+=== PUBLIC grants on project objects ===
+
+aucune ligne sélectionnée
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+Vue créée.
+
+
+Autorisation de privilèges (GRANT) acceptée.
+
+
+GRANTEE                TABLE_NAME                     PRIVILEGE
+---------------------- ------------------------------ ------------
+ROLE_REPORTING         V_CLIENTS_REPORTING_REGION     SELECT
+ROLE_REPORTING         V_REPORTING_COMMANDES          SELECT
+ROLE_REPORTING         V_REPORTING_PRODUITS           SELECT
+
+3 lignes sélectionnées.
+
+=== Review definitions of every reporting view ===
+
+VIEW_NAME                        TEXT
+-------------------------------- --------------------------------------------------------------------------------------------------------------
+V_CLIENTS_REPORTING_REGION       SELECT region,COUNT(*) AS nb_clients
+                                 FROM ECOM_OWNER.CLIENTS
+                                 GROUP BY region
+                                 HAV
+
+V_REPORTING_COMMANDES            SELECT c.commande_id,c.client_id,c.date_commande,c.statut,l.produit_id,p.categor
+V_REPORTING_PRODUITS             SELECT p.produit_id,p.nom,p.categorie_id,ca.nom categorie, p.prix_courant FROM p
+
+3 lignes sélectionnées.
+
+
+REGION                                                                           NB_CLIENTS
+-------------------------------------------------------------------------------- ----------
+Casablanca-Settat                                                                      4000
+Fes-Meknes                                                                             4000
+Marrakech-Safi                                                                         4000
+Rabat-Sale-Kenitra                                                                     4000
+Tanger-Tetouan-Al Hoceima                                                              4000
+
+5 lignes sélectionnées.
+
+PRIVACY_VIEW_CONFIGURED

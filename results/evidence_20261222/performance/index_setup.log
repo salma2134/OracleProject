@@ -1,0 +1,95 @@
+=== Verify baseline data before creating candidate index ===
+
+Procédure PL/SQL terminée avec succès.
+
+INDEX_CREATED
+
+Procédure PL/SQL terminée avec succès.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+INDEX_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME                                                                                                                       STATUS   VISIBILIT LAST_ANALYZED
+-------------------------------------------------------------------------------------------------------------------------------- -------- --------- -------------------
+IX_CMD_CLIENT_DATE_ID
+COMMANDES                                                                                                                        VALID    VISIBLE   2026-12-22 15:40:45
+
+IX_COMMANDES_CLIENT
+COMMANDES                                                                                                                        VALID    VISIBLE   2026-12-22 15:31:05
+
+IX_LIGNES_PRODUIT
+LIGNES_COMMANDE                                                                                                                  VALID    VISIBLE   2026-12-22 15:31:06
+
+IX_PRODUITS_CATEGORIE
+PRODUITS                                                                                                                         VALID    VISIBLE   2026-12-22 15:31:06
+
+PK_CATEGORIES
+CATEGORIES                                                                                                                       VALID    VISIBLE   2026-12-22 15:31:05
+
+PK_CLIENTS
+CLIENTS                                                                                                                          VALID    VISIBLE   2026-12-22 15:31:05
+
+PK_COMMANDES
+COMMANDES                                                                                                                        VALID    VISIBLE   2026-12-22 15:31:05
+
+PK_LIGNES
+LIGNES_COMMANDE                                                                                                                  VALID    VISIBLE   2026-12-22 15:31:06
+
+PK_PRODUITS
+PRODUITS                                                                                                                         VALID    VISIBLE   2026-12-22 15:31:06
+
+UQ_CATEGORIES_NOM
+CATEGORIES                                                                                                                       VALID    VISIBLE   2026-12-22 15:31:05
+
+UQ_CLIENTS_EMAIL
+CLIENTS                                                                                                                          VALID    VISIBLE   2026-12-22 15:31:05
+
+UQ_LIGNE_CMD_PROD
+LIGNES_COMMANDE                                                                                                                  VALID    VISIBLE   2026-12-22 15:31:06
+
+
+12 lignes sélectionnées.
+
+
+COLUMN_POSITION
+---------------
+COLUMN_NAME
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DESC
+----
+              1
+CLIENT_ID
+ASC
+
+              2
+DATE_COMMANDE
+ASC
+
+              3
+COMMANDE_ID
+ASC
+
+
+3 lignes sélectionnées.
+
+
+SEGMENT_NAME                                                                                                                          BYTES ALLOCATED_MB
+-------------------------------------------------------------------------------------------------------------------------------- ---------- ------------
+IX_CMD_CLIENT_DATE_ID                                                                                                               7340032            7
+
+1 ligne sélectionnée.
+
+
+TABLE_NAME                                                                                                                         NUM_ROWS LAST_ANALYZED
+-------------------------------------------------------------------------------------------------------------------------------- ---------- -------------------
+CATEGORIES                                                                                                                               30 2026-12-22 15:31:05
+CLIENTS                                                                                                                               20000 2026-12-22 15:31:05
+COMMANDES                                                                                                                            200000 2026-12-22 15:31:05
+LIGNES_COMMANDE                                                                                                                      600000 2026-12-22 15:31:05
+PRODUITS                                                                                                                               5000 2026-12-22 15:31:06
+
+5 lignes sélectionnées.
+

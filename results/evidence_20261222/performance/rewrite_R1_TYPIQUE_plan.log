@@ -1,0 +1,48 @@
+SQL_ID=8x242ut7rd188 CHILD=         0
+
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  8x242ut7rd188, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /*ECOM_R1_REWRITE*/
+c.commande_id, c.date_commande, c.statut,
+NVL(SUM(l.quantite*l.prix_unitaire),0) AS montant_total FROM (
+SELECT commande_id,date_commande,statut     FROM commandes     WHERE
+client_id=:id_client       AND date_commande>=TO_TIMESTAMP(:date_debut,'
+YYYY-MM-DD')       AND date_commande<TO_TIMESTAMP(:date_fin,'YYYY-MM-DD'
+)     ORDER BY date_commande DESC,commande_id DESC     FETCH FIRST 20
+ROWS ONLY ) c LEFT JOIN lignes_commande l ON
+l.commande_id=c.commande_id GROUP BY
+c.commande_id,c.date_commande,c.statut ORDER BY c.date_commande
+DESC,c.commande_id DESC
+
+Plan hash value: 3684298662
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                             | Name                  | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+----------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                      |                       |      1 |        |      5 |00:00:00.01 |      18 |       |       |          |
+|   1 |  SORT GROUP BY                        |                       |      1 |     60 |      5 |00:00:00.01 |      18 |  2048 |  2048 | 2048  (0)|
+|   2 |   NESTED LOOPS OUTER                  |                       |      1 |     60 |     15 |00:00:00.01 |      18 |       |       |          |
+|*  3 |    VIEW                               |                       |      1 |     20 |      5 |00:00:00.01 |       4 |       |       |          |
+|*  4 |     WINDOW NOSORT STOPKEY             |                       |      1 |      5 |      5 |00:00:00.01 |       4 | 73728 | 73728 |          |
+|*  5 |      FILTER                           |                       |      1 |        |      5 |00:00:00.01 |       4 |       |       |          |
+|   6 |       TABLE ACCESS BY INDEX ROWID     | COMMANDES             |      1 |      5 |      5 |00:00:00.01 |       4 |       |       |          |
+|*  7 |        INDEX RANGE SCAN DESCENDING    | IX_CMD_CLIENT_DATE_ID |      1 |      5 |      5 |00:00:00.01 |       3 |       |       |          |
+|   8 |    TABLE ACCESS BY INDEX ROWID BATCHED| LIGNES_COMMANDE       |      5 |      3 |     15 |00:00:00.01 |      14 |       |       |          |
+|*  9 |     INDEX RANGE SCAN                  | UQ_LIGNE_CMD_PROD     |      5 |      3 |     15 |00:00:00.01 |      13 |       |       |          |
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   3 - filter("from$_subquery$_003"."rowlimit_$$_rownumber"<=20)
+   4 - filter(ROW_NUMBER() OVER ( ORDER BY INTERNAL_FUNCTION("DATE_COMMANDE") DESC ,INTERNAL_FUNCTION("COMMANDE_ID") DESC )<=20)
+   5 - filter(TO_TIMESTAMP(:DATE_FIN,'YYYY-MM-DD')>TO_TIMESTAMP(:DATE_DEBUT,'YYYY-MM-DD'))
+   7 - access("CLIENT_ID"=:ID_CLIENT AND "DATE_COMMANDE"<TO_TIMESTAMP(:DATE_FIN,'YYYY-MM-DD') AND
+              "DATE_COMMANDE">=TO_TIMESTAMP(:DATE_DEBUT,'YYYY-MM-DD'))
+   9 - access("L"."COMMANDE_ID"="from$_subquery$_003"."COMMANDE_ID")
+
+
+41 lignes sélectionnées.
+

@@ -1,0 +1,49 @@
+SQL> 
+SQL> SELECT directory_name, directory_path
+  2  FROM dba_directories
+  3  WHERE directory_name IN ('DATA_PUMP_DIR', 'ECOM_BACKUP_DIR');
+
+DIRECTORY_NAME                                                                                                                                                                                          
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+DIRECTORY_PATH                                                                                                                                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DATA_PUMP_DIR                                                                                                                                                                                           
+C:\app\oracle\admin\orcl\dpdump/FA8608EE2FBD4990BA68A4D845CCB4BD                                                                                                                                        
+                                                                                                                                                                                                        
+
+SQL> 
+SQL> SELECT username, account_status, default_tablespace
+  2  FROM dba_users
+  3  WHERE username = 'ECOM_OWNER';
+
+USERNAME                                                                                                                         ACCOUNT_STATUS                   DEFAULT_TABLESPACE                    
+-------------------------------------------------------------------------------------------------------------------------------- -------------------------------- ------------------------------        
+ECOM_OWNER                                                                                                                       OPEN                             TS_ECOM_DATA                          
+
+SQL> 
+SQL> SELECT privilege
+  2  FROM dba_sys_privs
+  3  WHERE grantee = 'ECOM_OWNER';
+
+aucune ligne sélectionnée
+
+SQL> 
+SQL> SELECT tablespace_name, bytes, max_bytes
+  2  FROM dba_ts_quotas
+  3  WHERE username = 'ECOM_OWNER';
+
+TABLESPACE_NAME                     BYTES  MAX_BYTES                                                                                                                                                    
+------------------------------ ---------- ----------                                                                                                                                                    
+TS_ECOM_DATA                     29687808 1572864000                                                                                                                                                    
+TS_ECOM_INDEX                    50266112  524288000                                                                                                                                                    
+
+SQL> 
+SQL> SELECT ROUND(SUM(value)/1024/1024, 2) AS sga_mb
+  2  FROM v$sga;
+
+    SGA_MB                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      9728                                                                                                                                                                                              
+
+SQL> 
+SQL> SPOOL OFF

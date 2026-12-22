@@ -1,0 +1,49 @@
+SQL_ID=20xd7p8udgtxs CHILD=         0
+
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  20xd7p8udgtxs, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /*ECOM_R1_BASE*/
+c.commande_id, c.date_commande, c.statut,
+NVL(SUM(l.quantite*l.prix_unitaire),0) AS montant_total FROM commandes
+c LEFT JOIN lignes_commande l ON l.commande_id=c.commande_id WHERE
+c.client_id=:id_client   AND c.date_commande>=TO_TIMESTAMP(:date_debut,'
+YYYY-MM-DD')   AND c.date_commande<TO_TIMESTAMP(:date_fin,'YYYY-MM-DD')
+GROUP BY c.commande_id,c.date_commande,c.statut ORDER BY
+c.date_commande DESC,c.commande_id DESC FETCH FIRST 20 ROWS ONLY
+
+Plan hash value: 2803322209
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                | Name                | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                         |                     |      1 |        |      5 |00:00:00.01 |      18 |       |       |          |
+|*  1 |  VIEW                                    |                     |      1 |     20 |      5 |00:00:00.01 |      18 |       |       |          |
+|*  2 |   WINDOW SORT PUSHED RANK                |                     |      1 |     15 |      5 |00:00:00.01 |      18 |  2048 |  2048 | 2048  (0)|
+|   3 |    HASH GROUP BY                         |                     |      1 |     15 |      5 |00:00:00.01 |      18 |  1022K|  1022K| 1030K (0)|
+|*  4 |     FILTER                               |                     |      1 |        |     15 |00:00:00.01 |      18 |       |       |          |
+|   5 |      NESTED LOOPS OUTER                  |                     |      1 |     15 |     15 |00:00:00.01 |      18 |       |       |          |
+|*  6 |       TABLE ACCESS BY INDEX ROWID BATCHED| COMMANDES           |      1 |      5 |      5 |00:00:00.01 |       4 |       |       |          |
+|*  7 |        INDEX RANGE SCAN                  | IX_COMMANDES_CLIENT |      1 |     10 |     11 |00:00:00.01 |       3 |       |       |          |
+|   8 |       TABLE ACCESS BY INDEX ROWID BATCHED| LIGNES_COMMANDE     |      5 |      3 |     15 |00:00:00.01 |      14 |       |       |          |
+|*  9 |        INDEX RANGE SCAN                  | UQ_LIGNE_CMD_PROD   |      5 |      3 |     15 |00:00:00.01 |      13 |       |       |          |
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter("from$_subquery$_004"."rowlimit_$$_rownumber"<=20)
+   2 - filter(ROW_NUMBER() OVER ( ORDER BY INTERNAL_FUNCTION("C"."DATE_COMMANDE") DESC ,INTERNAL_FUNCTION("C"."COMMANDE_ID") DESC )<=20)
+   4 - filter(TO_TIMESTAMP(:DATE_FIN,'YYYY-MM-DD')>TO_TIMESTAMP(:DATE_DEBUT,'YYYY-MM-DD'))
+   6 - filter(("C"."DATE_COMMANDE">=TO_TIMESTAMP(:DATE_DEBUT,'YYYY-MM-DD') AND "C"."DATE_COMMANDE"<TO_TIMESTAMP(:DATE_FIN,'YYYY-MM-DD')))
+   7 - access("C"."CLIENT_ID"=:ID_CLIENT)
+   9 - access("L"."COMMANDE_ID"="C"."COMMANDE_ID")
+
+Note
+-----
+   - this is an adaptive plan
+
+
+42 lignes sélectionnées.
+

@@ -1,0 +1,24 @@
+
+BIG_CLIENT
+----------
+     20155
+
+
+TYPICAL_CLIENT
+--------------
+         20202
+
+
+ CLIENT_ID COMMANDES_2025
+---------- --------------
+     20155            189
+     20202              5
+
+2 lignes sélectionnées.
+
+R1: 2025-01-01 to 2026-01-01 (both clients)
+R2 short: 2025-07-01 to 2025-08-01 (peak month)
+R2 long: 2025-01-01 to 2026-01-01
+R3: 2025-10-01 to 2026-01-01
+One warm-up then five measurements; cache warm; no cache flush.
+Server cursor elapsed time (ms), logical reads (buffer gets), output rows.

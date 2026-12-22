@@ -1,0 +1,29 @@
+
+USERNAME                 ACCOUNT_STATUS         LOCK_DAT PROFILE
+------------------------ ---------------------- -------- --------------------------------------------------------------------------------------------------------------------------------
+ECOM_OPERATEUR           LOCKED(TIMED)          22/12/26 PROFIL_APPLI
+
+1 ligne sélectionnée.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+EVENT_TIMESTAMP                                                             DBUSERNAME           USERHOST                         ACTION_NAME        RETURN_CODE UNIFIED_AUDIT_POLICIES
+--------------------------------------------------------------------------- -------------------- -------------------------------- ------------------ ----------- ----------------------------------------------------------------------
+22/12/26 16:02:33,993000                                                    ECOM_OPERATEUR       WORKGROUP\DESKTOP-AL57IKE        LOGON                    28000 ORA_LOGON_FAILURES, ECOM_LOGIN_FAILURES
+22/12/26 16:02:32,848000                                                    ECOM_OPERATEUR       WORKGROUP\DESKTOP-AL57IKE        LOGON                     1017 ORA_LOGON_FAILURES, ECOM_LOGIN_FAILURES
+22/12/26 16:02:30,705000                                                    ECOM_OPERATEUR       WORKGROUP\DESKTOP-AL57IKE        LOGON                     1017 ORA_LOGON_FAILURES, ECOM_LOGIN_FAILURES
+22/12/26 16:02:28,535000                                                    ECOM_OPERATEUR       WORKGROUP\DESKTOP-AL57IKE        LOGON                     1017 ORA_LOGON_FAILURES, ECOM_LOGIN_FAILURES
+22/12/26 16:02:26,382000                                                    ECOM_OPERATEUR       WORKGROUP\DESKTOP-AL57IKE        LOGON                     1017 ORA_LOGON_FAILURES, ECOM_LOGIN_FAILURES
+22/12/26 16:02:24,237000                                                    ECOM_OPERATEUR       WORKGROUP\DESKTOP-AL57IKE        LOGON                     1017 ORA_LOGON_FAILURES, ECOM_LOGIN_FAILURES
+22/12/26 15:59:37,021000                                                    ECOM_OPERATEUR       WORKGROUP\DESKTOP-AL57IKE        LOGON                     1017 ORA_LOGON_FAILURES, ECOM_LOGIN_FAILURES
+22/12/26 15:59:20,220000                                                    ECOM_OPERATEUR       WORKGROUP\DESKTOP-AL57IKE        LOGON                     1017 ORA_LOGON_FAILURES, ECOM_LOGIN_FAILURES
+22/12/26 15:59:08,292000                                                    ECOM_OPERATEUR       WORKGROUP\DESKTOP-AL57IKE        LOGON                     1017 ORA_LOGON_FAILURES, ECOM_LOGIN_FAILURES
+
+9 lignes sélectionnées.
+
+LOCKED_ACCOUNT_CONFIRMED

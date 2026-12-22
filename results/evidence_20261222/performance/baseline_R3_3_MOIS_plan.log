@@ -1,0 +1,48 @@
+SQL_ID=4x46xzw72t4g9 CHILD=         0
+
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  4x46xzw72t4g9, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /*ECOM_R3_BASE*/
+p.produit_id,p.nom,SUM(l.quantite) AS quantite_totale FROM commandes c
+JOIN lignes_commande l ON l.commande_id=c.commande_id JOIN produits p
+ON p.produit_id=l.produit_id WHERE c.statut<>'ANNULEE'   AND
+c.date_commande>=TO_TIMESTAMP(:date_debut,'YYYY-MM-DD')   AND
+c.date_commande<TO_TIMESTAMP(:date_fin,'YYYY-MM-DD') GROUP BY
+p.produit_id,p.nom ORDER BY quantite_totale DESC,p.produit_id FETCH
+FIRST 10 ROWS ONLY
+
+Plan hash value: 2224866407
+
+----------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                 | Name            | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+----------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT          |                 |      1 |        |     10 |00:00:00.14 |    3173 |       |       |          |
+|   1 |  SORT ORDER BY            |                 |      1 |     10 |     10 |00:00:00.14 |    3173 |  2048 |  2048 | 2048  (0)|
+|*  2 |   VIEW                    |                 |      1 |     10 |     10 |00:00:00.14 |    3173 |       |       |          |
+|*  3 |    WINDOW SORT PUSHED RANK|                 |      1 |  83535 |     10 |00:00:00.14 |    3173 |  2048 |  2048 | 2048  (0)|
+|   4 |     HASH GROUP BY         |                 |      1 |  83535 |   4977 |00:00:00.14 |    3173 |  1223K|  1223K| 1466K (0)|
+|*  5 |      FILTER               |                 |      1 |        |    100K|00:00:00.14 |    3173 |       |       |          |
+|*  6 |       HASH JOIN           |                 |      1 |  83535 |    100K|00:00:00.14 |    3173 |  1538K|  1538K| 1644K (0)|
+|   7 |        TABLE ACCESS FULL  | PRODUITS        |      1 |   5000 |   5000 |00:00:00.01 |      30 |       |       |          |
+|*  8 |        HASH JOIN          |                 |      1 |  83535 |    100K|00:00:00.11 |    3143 |  3400K|  3201K| 2731K (0)|
+|*  9 |         TABLE ACCESS FULL | COMMANDES       |      1 |  28061 |  33379 |00:00:00.01 |     878 |       |       |          |
+|* 10 |         TABLE ACCESS FULL | LIGNES_COMMANDE |      1 |    600K|    600K|00:00:00.08 |    2265 |       |       |          |
+----------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter("from$_subquery$_006"."rowlimit_$$_rownumber"<=10)
+   3 - filter(ROW_NUMBER() OVER ( ORDER BY SUM("L"."QUANTITE") DESC ,"P"."PRODUIT_ID")<=10)
+   5 - filter(TO_TIMESTAMP(:DATE_FIN,'YYYY-MM-DD')>TO_TIMESTAMP(:DATE_DEBUT,'YYYY-MM-DD'))
+   6 - access("P"."PRODUIT_ID"="L"."PRODUIT_ID")
+   8 - access("L"."COMMANDE_ID"="C"."COMMANDE_ID")
+   9 - filter(("C"."STATUT"<>'ANNULEE' AND "C"."DATE_COMMANDE">=TO_TIMESTAMP(:DATE_DEBUT,'YYYY-MM-DD') AND
+              "C"."DATE_COMMANDE"<TO_TIMESTAMP(:DATE_FIN,'YYYY-MM-DD')))
+  10 - filter((TRUNC("QUANTITE")>=1 AND TRUNC("QUANTITE")<=9999999999))
+
+
+41 lignes sélectionnées.
+

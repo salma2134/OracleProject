@@ -1,0 +1,77 @@
+
+Procédure PL/SQL terminée avec succès.
+
+
+Utilisateur créé.
+
+
+Table créée.
+
+
+Table créée.
+
+
+Table créée.
+
+
+Table modifiée.
+
+
+Table modifiée.
+
+
+Table modifiée.
+
+
+Table modifiée.
+
+
+Table modifiée.
+
+
+Table modifiée.
+
+
+Stratégie d'audit créée.
+
+
+Stratégie d'audit créée.
+
+
+Stratégie d'audit créée.
+
+
+Audit réussi.
+
+
+Audit réussi.
+
+
+Audit réussi.
+
+
+POLICY_NAME                    AUDIT_OPTION    OBJECT_SCHEMA        OBJECT_NAME
+------------------------------ --------------- -------------------- ------------------------
+ECOM_DELETE_SENSITIVE          DELETE          ECOM_AUDIT_LAB       COMMANDES
+ECOM_DELETE_SENSITIVE          DELETE          ECOM_AUDIT_LAB       LIGNES_COMMANDE
+ECOM_DELETE_SENSITIVE          DELETE          ECOM_OWNER           COMMANDES
+ECOM_DELETE_SENSITIVE          DELETE          ECOM_OWNER           LIGNES_COMMANDE
+ECOM_LAB_INSERT_COST           INSERT          ECOM_AUDIT_LAB       LIGNES_COMMANDE
+ECOM_LOGIN_FAILURES            LOGON           NONE                 NONE
+ECOM_UPDATE_PRICE              UPDATE          ECOM_AUDIT_LAB       PRODUITS
+ECOM_UPDATE_PRICE              UPDATE          ECOM_OWNER           PRODUITS
+
+8 lignes sélectionnées.
+
+
+POLICY_NAME                    ENTITY_NAME                                                                                                                      SUC FAI
+------------------------------ -------------------------------------------------------------------------------------------------------------------------------- --- ---
+ECOM_DELETE_SENSITIVE          ALL USERS                                                                                                                        YES YES
+ECOM_LAB_INSERT_COST           ALL USERS                                                                                                                        YES NO
+ECOM_LOGIN_FAILURES            ECOM_OPERATEUR                                                                                                                   NO  YES
+ECOM_LOGIN_FAILURES            ECOM_REPORTING                                                                                                                   NO  YES
+ECOM_UPDATE_PRICE              ALL USERS                                                                                                                        YES YES
+
+5 lignes sélectionnées.
+
+AUDIT_POLICIES_CREATED

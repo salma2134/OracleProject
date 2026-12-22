@@ -1,0 +1,43 @@
+=== Main application storage after optimisation ===
+
+SEGMENT_NAME                   SEGMENT_TYPE       TABLESPACE_NAME           BYTES ALLOCATED_MIB
+------------------------------ ------------------ -------------------- ---------- -------------
+IX_CMD_CLIENT_DATE_ID          INDEX              TS_ECOM_INDEX           7340032             7
+IX_COMMANDES_CLIENT            INDEX              TS_ECOM_INDEX           4194304             4
+IX_LIGNES_PRODUIT              INDEX              TS_ECOM_INDEX          13631488            13
+IX_PRODUITS_CATEGORIE          INDEX              TS_ECOM_INDEX            196608          .188
+PK_CATEGORIES                  INDEX              TS_ECOM_INDEX             65536          .063
+PK_CLIENTS                     INDEX              TS_ECOM_INDEX            458752          .438
+PK_COMMANDES                   INDEX              TS_ECOM_INDEX           4194304             4
+PK_LIGNES                      INDEX              TS_ECOM_INDEX          10485760            10
+PK_PRODUITS                    INDEX              TS_ECOM_INDEX            196608          .188
+UQ_CATEGORIES_NOM              INDEX              TS_ECOM_INDEX             65536          .063
+UQ_CLIENTS_EMAIL               INDEX              TS_ECOM_INDEX           2097152             2
+UQ_LIGNE_CMD_PROD              INDEX              TS_ECOM_INDEX          14680064            14
+CATEGORIES                     TABLE              TS_ECOM_DATA              65536          .063
+CLIENTS                        TABLE              TS_ECOM_DATA            3145728             3
+COMMANDES                      TABLE              TS_ECOM_DATA            7340032             7
+LIGNES_COMMANDE                TABLE              TS_ECOM_DATA           18874368            18
+PRODUITS                       TABLE              TS_ECOM_DATA             262144           .25
+
+17 lignes sélectionnées.
+
+
+SEGMENT_TYPE            BYTES  TOTAL_MIB
+------------------ ---------- ----------
+INDEX                57606144     54.938
+TABLE                29687808     28.313
+
+2 lignes sélectionnées.
+
+
+OBJECT_NAME        TOTAL
+------------- ----------
+MAIN_ORDERS       200000
+MAIN_LINES        600000
+BENCH_WITHOUT     200000
+BENCH_WITH        200000
+
+4 lignes sélectionnées.
+
+COST_BENCHMARK_PASS_10_MEASUREMENTS

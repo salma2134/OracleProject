@@ -1,0 +1,18 @@
+USER est "ECOM_OPERATEUR"
+
+CON_NAME
+------------------------------
+ORCLPDB
+PASS: lab procedure unavailable: ORA-06550: Ligne 1, colonne 7 :
+PLS-00201: l'identificateur 'ECOM_AUDIT_LAB.RECHERCHER_CLIENTS_VULN' doit être déclaré
+
+Procédure PL/SQL terminée avec succès.
+
+
+CORRECTED_SEARCH_ROWS
+---------------------
+                    0
+
+1 ligne sélectionnée.
+
+OPERATOR_SECURE_SEARCH_PASS

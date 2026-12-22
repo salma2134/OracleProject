@@ -1,0 +1,56 @@
+
+Procédure PL/SQL terminée avec succès.
+
+
+Utilisateur modifié.
+
+
+Utilisateur modifié.
+
+
+Utilisateur modifié.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+Audit réussi.
+
+
+USERNAME                 ACCOUNT_STATUS         PROFILE
+------------------------ ---------------------- --------------------
+ECOM_OPERATEUR           OPEN                   PROFIL_APPLI
+ECOM_OWNER               LOCKED                 DEFAULT
+ECOM_REPORTING           OPEN                   PROFIL_APPLI
+
+3 lignes sélectionnées.
+
+
+RESOURCE_NAME                  LIMIT
+------------------------------ ------------------------------
+FAILED_LOGIN_ATTEMPTS          5
+PASSWORD_GRACE_TIME            7
+PASSWORD_LIFE_TIME             90
+PASSWORD_LOCK_TIME             1
+PASSWORD_VERIFY_FUNCTION       ORA12C_VERIFY_FUNCTION
+
+5 lignes sélectionnées.
+
+
+POLICY_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+ENTITY_NAME                                                                                                                      SUC FAI
+-------------------------------------------------------------------------------------------------------------------------------- --- ---
+ECOM_LOGIN_FAILURES
+ECOM_OPERATEUR                                                                                                                   NO  YES
+
+ECOM_LOGIN_FAILURES
+ECOM_REPORTING                                                                                                                   NO  YES
+
+
+2 lignes sélectionnées.
+
+
+Procédure PL/SQL terminée avec succès.
+
+ACCOUNT_PROFILE_CONFIGURED

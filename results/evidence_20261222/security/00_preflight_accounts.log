@@ -1,0 +1,146 @@
+
+CON_NAME
+------------------------------
+ORCLPDB
+
+USERNAME                       ACCOUNT_STATUS         PROFILE              AUTHENTICATION_TYP
+------------------------------ ---------------------- -------------------- ------------------
+ECOM_OPERATEUR                 OPEN                   DEFAULT              PASSWORD
+ECOM_OWNER                     OPEN                   DEFAULT              PASSWORD
+ECOM_REPORTING                 OPEN                   DEFAULT              PASSWORD
+
+3 lignes sélectionnées.
+
+
+OBJECT_NAME                                                                                                                      STATUS
+-------------------------------------------------------------------------------------------------------------------------------- -------
+ORA12C_STIG_VERIFY_FUNCTION                                                                                                      VALID
+ORA12C_STRONG_VERIFY_FUNCTION                                                                                                    VALID
+ORA12C_VERIFY_FUNCTION                                                                                                           VALID
+
+3 lignes sélectionnées.
+
+
+PROFILE              RESOURCE_NAME                    LIMIT
+-------------------- -------------------------------- --------------------------------------------------------------------------------------------------------------------------------
+DEFAULT              FAILED_LOGIN_ATTEMPTS            10
+DEFAULT              PASSWORD_GRACE_TIME              7
+DEFAULT              PASSWORD_LIFE_TIME               180
+DEFAULT              PASSWORD_LOCK_TIME               1
+DEFAULT              PASSWORD_VERIFY_FUNCTION         NULL
+
+5 lignes sélectionnées.
+
+
+GRANTEE
+--------------------------------------------------------------------------------------------------------------------------------
+GRANTED_ROLE
+--------------------------------------------------------------------------------------------------------------------------------
+ECOM_OPERATEUR
+ROLE_OPERATEUR
+
+ECOM_REPORTING
+ROLE_REPORTING
+
+
+2 lignes sélectionnées.
+
+
+GRANTEE                                                                                                                          PRIVILEGE
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------
+ECOM_OPERATEUR                                                                                                                   CREATE SESSION
+ECOM_REPORTING                                                                                                                   CREATE SESSION
+
+2 lignes sélectionnées.
+
+
+GRANTEE
+--------------------------------------------------------------------------------------------------------------------------------
+OWNER
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME                                                                                                                       PRIVILEGE
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------
+ROLE_OPERATEUR
+ECOM_OWNER
+CATEGORIES                                                                                                                       SELECT
+
+ROLE_OPERATEUR
+ECOM_OWNER
+CLIENTS                                                                                                                          SELECT
+
+ROLE_OPERATEUR
+ECOM_OWNER
+COMMANDES                                                                                                                        INSERT
+
+ROLE_OPERATEUR
+ECOM_OWNER
+COMMANDES                                                                                                                        SELECT
+
+ROLE_OPERATEUR
+ECOM_OWNER
+LIGNES_COMMANDE                                                                                                                  INSERT
+
+ROLE_OPERATEUR
+ECOM_OWNER
+LIGNES_COMMANDE                                                                                                                  SELECT
+
+ROLE_OPERATEUR
+ECOM_OWNER
+PRODUITS                                                                                                                         SELECT
+
+ROLE_OPERATEUR
+ECOM_OWNER
+SEQ_COMMANDES                                                                                                                    SELECT
+
+ROLE_OPERATEUR
+ECOM_OWNER
+SEQ_LIGNES                                                                                                                       SELECT
+
+ROLE_REPORTING
+ECOM_OWNER
+V_REPORTING_COMMANDES                                                                                                            SELECT
+
+ROLE_REPORTING
+ECOM_OWNER
+V_REPORTING_PRODUITS                                                                                                             SELECT
+
+
+11 lignes sélectionnées.
+
+
+USERNAME                       ACCOUNT_STATUS         PROFILE
+------------------------------ ---------------------- --------------------
+ECOM_INDEX_BENCH               OPEN                   DEFAULT
+ECOM_OPERATEUR                 OPEN                   DEFAULT
+ECOM_OWNER                     OPEN                   DEFAULT
+ECOM_RECOVERED                 OPEN                   DEFAULT
+ECOM_REPORTING                 OPEN                   DEFAULT
+ECOM_RESTORE                   OPEN                   DEFAULT
+PDBADMIN                       OPEN                   DEFAULT
+SYS                            OPEN                   DEFAULT
+SYSTEM                         OPEN                   DEFAULT
+
+9 lignes sélectionnées.
+
+
+PARAMETER                                                        VALUE
+---------------------------------------------------------------- ----------------------------------------------------------------
+Unified Auditing                                                 FALSE
+
+1 ligne sélectionnée.
+
+
+POLICY_NAME                                                                                                                      ENABLED_OPTION
+-------------------------------------------------------------------------------------------------------------------------------- ---------------
+ENTITY_NAME                                                                                                                      SUC FAI
+-------------------------------------------------------------------------------------------------------------------------------- --- ---
+ORA_LOGON_FAILURES                                                                                                               BY USER
+ALL USERS                                                                                                                        NO  YES
+
+ORA_SECURECONFIG                                                                                                                 BY USER
+ALL USERS                                                                                                                        YES YES
+
+
+2 lignes sélectionnées.
+
+SECURITY_PREFLIGHT COMPLETE

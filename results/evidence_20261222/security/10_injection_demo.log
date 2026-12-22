@@ -1,0 +1,46 @@
+
+Procédure PL/SQL terminée avec succès.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+Procédure créée.
+
+Pas d'erreur.
+
+Procédure créée.
+
+Pas d'erreur.
+
+Procédure PL/SQL terminée avec succès.
+
+
+Procédure PL/SQL terminée avec succès.
+
+
+TEST_CASE              EXPECTED VULNERABLE_ROWS  SAFE_ROWS
+-------------------- ---------- --------------- ----------
+NORMAL_NAME                   1               1          1
+CONTROLLED_INPUT              0           20000          0
+
+2 lignes sélectionnées.
+
+
+Autorisation de privilèges (GRANT) acceptée.
+
+
+OWNER
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+GRANTEE                                                                                                                          PRIVILEGE
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------
+ECOM_OWNER
+RECHERCHER_CLIENTS
+ROLE_OPERATEUR                                                                                                                   EXECUTE
+
+
+1 ligne sélectionnée.
+
+INJECTION_DEMO_PASS

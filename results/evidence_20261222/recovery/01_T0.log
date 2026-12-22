@@ -1,0 +1,55 @@
+SQL> 
+SQL> SELECT SYSTIMESTAMP AS T0, CURRENT_SCN
+  2  FROM v$database;
+
+T0                                                                          CURRENT_SCN                                                                                                                 
+--------------------------------------------------------------------------- -----------                                                                                                                 
+22/12/26 07:42:52,954000 +00:00                                                 2277476                                                                                                                 
+
+SQL> 
+SQL> SELECT COUNT(*) AS commandes FROM ECOM_OWNER.COMMANDES;
+
+ COMMANDES                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+    200000                                                                                                                                                                                              
+
+SQL> 
+SQL> SELECT COUNT(*) AS lignes FROM ECOM_OWNER.LIGNES_COMMANDE;
+
+    LIGNES                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+    600000                                                                                                                                                                                              
+
+SQL> 
+SQL> SELECT SUM(quantite * prix_unitaire) AS montant_total
+  2  FROM ECOM_OWNER.LIGNES_COMMANDE;
+
+MONTANT_TOTAL                                                                                                                                                                                           
+-------------                                                                                                                                                                                           
+   1844934660                                                                                                                                                                                           
+
+SQL> 
+SQL> SELECT directory_name, directory_path
+  2  FROM dba_directories
+  3  WHERE directory_name = 'ECOM_BACKUP_DIR';
+
+DIRECTORY_NAME                                                                                                                                                                                          
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+DIRECTORY_PATH                                                                                                                                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ECOM_BACKUP_DIR                                                                                                                                                                                         
+C:\app\oracle\admin\orcl\dpdump\FA8608EE2FBD4990BA68A4D845CCB4BD\ECOM_BACKUP                                                                                                                            
+                                                                                                                                                                                                        
+
+SQL> 
+SQL> SELECT privilege
+  2  FROM dba_sys_privs
+  3  WHERE grantee = 'ECOM_OWNER';
+
+PRIVILEGE                                                                                                                                                                                               
+----------------------------------------                                                                                                                                                                
+CREATE TABLE                                                                                                                                                                                            
+CREATE SESSION                                                                                                                                                                                          
+
+SQL> 
+SQL> SPOOL OFF

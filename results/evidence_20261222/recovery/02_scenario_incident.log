@@ -1,0 +1,166 @@
+=== Baseline T0 restored copy ===
+
+Procédure PL/SQL terminée avec succès.
+
+Ecoulé : 00 :00 :00.89
+BASELINE_T0_PASS
+
+TABLE_NAME           TOTAL                                                                                                                                                                              
+--------------- ----------                                                                                                                                                                              
+CLIENTS              20000                                                                                                                                                                              
+CATEGORIES              30                                                                                                                                                                              
+PRODUITS              5000                                                                                                                                                                              
+COMMANDES           200000                                                                                                                                                                              
+LIGNES_COMMANDE     600000                                                                                                                                                                              
+
+5 lignes sélectionnées.
+
+Ecoulé : 00 :00 :00.01
+
+MONTANT_T0                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+1844934660                                                                                                                                                                                              
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.03
+=== Post-T0 normal activity: three orders, nine lines ===
+
+Procédure PL/SQL terminée avec succès.
+
+Ecoulé : 00 :00 :00.02
+
+Validation effectuée.
+
+Ecoulé : 00 :00 :00.00
+POST_T0_COMMITTED
+
+COMMANDE_ID DATE_COMMANDE                                                                                                                                                                               
+----------- ---------------------------------------------------------------------------                                                                                                                 
+  920000001 22/12/26 15:07:04,840000                                                                                                                                                                    
+  920000002 22/12/26 15:07:04,847000                                                                                                                                                                    
+  920000003 22/12/26 15:07:04,847000                                                                                                                                                                    
+
+3 lignes sélectionnées.
+
+Ecoulé : 00 :00 :00.00
+
+NOUVELLES_LIGNES NOUVEAU_MONTANT                                                                                                                                                                        
+---------------- ---------------                                                                                                                                                                        
+               9        18079,74                                                                                                                                                                        
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.00
+=== T1 before incident ===
+
+COMMANDES_T1                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+      200003                                                                                                                                                                                            
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.00
+
+ LIGNES_T1 MONTANT_T1                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+    600009 1844952740                                                                                                                                                                                   
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.03
+
+COMMANDES_CIBLE                                                                                                                                                                                         
+---------------                                                                                                                                                                                         
+           5045                                                                                                                                                                                         
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.00
+
+LIGNES_CIBLE MONTANT_CIBLE                                                                                                                                                                              
+------------ -------------                                                                                                                                                                              
+       15135    46597584,6                                                                                                                                                                              
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.09
+
+T1                                                                          CURRENT_SCN                                                                                                                 
+--------------------------------------------------------------------------- -----------                                                                                                                 
+22/12/26 15:07:05,006000 +00:00                                                 2302698                                                                                                                 
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.00
+=== Controlled accidental deletion: isolated clone only ===
+
+Procédure PL/SQL terminée avec succès.
+
+Ecoulé : 00 :00 :00.56
+
+Validation effectuée.
+
+Ecoulé : 00 :00 :00.00
+INCIDENT_COMMITTED
+
+INCIDENT_COMMIT_TIME                                                                                                                                                                                    
+---------------------------------------------------------------------------                                                                                                                             
+22/12/26 15:07:05,577000 +00:00                                                                                                                                                                         
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.00
+
+TABLE_NAME           TOTAL                                                                                                                                                                              
+--------------- ----------                                                                                                                                                                              
+CLIENTS              20000                                                                                                                                                                              
+CATEGORIES              30                                                                                                                                                                              
+PRODUITS              5000                                                                                                                                                                              
+COMMANDES           194958                                                                                                                                                                              
+LIGNES_COMMANDE     584874                                                                                                                                                                              
+
+5 lignes sélectionnées.
+
+Ecoulé : 00 :00 :00.01
+
+REMAINING_NOVEMBER_ORDERS                                                                                                                                                                               
+-------------------------                                                                                                                                                                               
+                        0                                                                                                                                                                               
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.00
+
+LIGNES_APRES MONTANT_APRES                                                                                                                                                                              
+------------ -------------                                                                                                                                                                              
+      584874    1798355155                                                                                                                                                                              
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.03
+
+ ORPHELINS                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         0                                                                                                                                                                                              
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.00
+=== Main schema remains untouched ===
+
+COMMANDES_PRINCIPALES                                                                                                                                                                                   
+---------------------                                                                                                                                                                                   
+               200000                                                                                                                                                                                   
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.01
+
+LIGNES_PRINCIPALES                                                                                                                                                                                      
+------------------                                                                                                                                                                                      
+            600000                                                                                                                                                                                      
+
+1 ligne sélectionnée.
+
+Ecoulé : 00 :00 :00.02

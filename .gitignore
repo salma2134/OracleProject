@@ -1,0 +1,11 @@
+
+# Fichiers sensibles et sauvegardes locales
+.env
+.env.*
+*.dmp
+*.dbf
+*.bkp
+*.bak
+*.ora.bak
+backup/
+__pycache__/

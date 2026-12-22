@@ -1,0 +1,57 @@
+SQL_ID=1ub7pwv1w55gu CHILD=         0
+
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID  1ub7pwv1w55gu, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ /*ECOM_R2_BASE*/
+TRUNC(c.date_commande,'MM') AS mois, ca.categorie_id,ca.nom AS
+categorie,        SUM(l.quantite*l.prix_unitaire) AS montant_ventes
+FROM commandes c JOIN lignes_commande l ON l.commande_id=c.commande_id
+JOIN produits p ON p.produit_id=l.produit_id JOIN categories ca ON
+ca.categorie_id=p.categorie_id WHERE c.statut<>'ANNULEE'   AND
+c.date_commande>=TO_TIMESTAMP(:date_debut,'YYYY-MM-DD')   AND
+c.date_commande<TO_TIMESTAMP(:date_fin,'YYYY-MM-DD') GROUP BY
+TRUNC(c.date_commande,'MM'),ca.categorie_id,ca.nom ORDER BY
+mois,categorie,ca.categorie_id
+
+Plan hash value: 1333956094
+
+-------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                  | Name              | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT           |                   |      1 |        |    360 |00:00:00.28 |    3181 |       |       |          |
+|   1 |  SORT ORDER BY             |                   |      1 |  55887 |    360 |00:00:00.28 |    3181 | 46080 | 46080 |40960  (0)|
+|   2 |   HASH GROUP BY            |                   |      1 |  55887 |    360 |00:00:00.28 |    3181 |   993K|   993K| 1408K (0)|
+|*  3 |    FILTER                  |                   |      1 |        |    284K|00:00:00.28 |    3181 |       |       |          |
+|*  4 |     HASH JOIN              |                   |      1 |  55887 |    284K|00:00:00.26 |    3181 |  1572K|  1572K| 1580K (0)|
+|   5 |      VIEW                  | index$_join$_006  |      1 |     30 |     30 |00:00:00.01 |       8 |       |       |          |
+|*  6 |       HASH JOIN            |                   |      1 |        |     30 |00:00:00.01 |       8 |  1610K|  1610K| 1505K (0)|
+|   7 |        INDEX FAST FULL SCAN| PK_CATEGORIES     |      1 |     30 |     30 |00:00:00.01 |       4 |       |       |          |
+|   8 |        INDEX FAST FULL SCAN| UQ_CATEGORIES_NOM |      1 |     30 |     30 |00:00:00.01 |       4 |       |       |          |
+|*  9 |      HASH JOIN             |                   |      1 |  55887 |    284K|00:00:00.21 |    3173 |  2078K|  2078K| 1705K (0)|
+|  10 |       TABLE ACCESS FULL    | PRODUITS          |      1 |   5000 |   5000 |00:00:00.01 |      30 |       |       |          |
+|* 11 |       HASH JOIN            |                   |      1 |  55887 |    284K|00:00:00.16 |    3143 |  7003K|  1968K| 6032K (0)|
+|* 12 |        TABLE ACCESS FULL   | COMMANDES         |      1 |  18774 |  94949 |00:00:00.01 |     878 |       |       |          |
+|* 13 |        TABLE ACCESS FULL   | LIGNES_COMMANDE   |      1 |    600K|    600K|00:00:00.08 |    2265 |       |       |          |
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   3 - filter(TO_TIMESTAMP(:DATE_FIN,'YYYY-MM-DD')>TO_TIMESTAMP(:DATE_DEBUT,'YYYY-MM-DD'))
+   4 - access("CA"."CATEGORIE_ID"="P"."CATEGORIE_ID")
+   6 - access(ROWID=ROWID)
+   9 - access("P"."PRODUIT_ID"="L"."PRODUIT_ID")
+  11 - access("L"."COMMANDE_ID"="C"."COMMANDE_ID")
+  12 - filter(("C"."STATUT"<>'ANNULEE' AND "C"."DATE_COMMANDE">=TO_TIMESTAMP(:DATE_DEBUT,'YYYY-MM-DD') AND
+              "C"."DATE_COMMANDE"<TO_TIMESTAMP(:DATE_FIN,'YYYY-MM-DD')))
+  13 - filter((TRUNC("QUANTITE")>=1 AND TRUNC("QUANTITE")<=9999999999))
+
+Note
+-----
+   - this is an adaptive plan
+
+
+50 lignes sélectionnées.
+
