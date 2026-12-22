@@ -2,7 +2,10 @@
 
 Projet LSI sur Oracle Database Enterprise Edition 19c (19.3.0.0.0), Windows natif.
 CDB ORCL, PDB ORCLPDB, SID ORCL, service ORCLPDB sur localhost:1521.
-##ERD
+
+
+## ERD Diagram
+
 <img width="653" height="326" alt="image" src="https://github.com/user-attachments/assets/cbf36a80-ba02-4db6-9f90-8135ec9c3e1b" />
 
 
