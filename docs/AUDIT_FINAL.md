@@ -67,7 +67,7 @@ incluant les opérations humaines et les contrôles, à distinguer du job import
 
 ## Références techniques
 
-Énoncé fourni dans SUJET_PROJET.pdf.
+
 Oracle Database 19c SQL Language Reference, SQL Tuning Guide, Database Security
 Guide, Database Utilities et documentation SQL*Plus (docs.oracle.com).
 Les données sont synthétiques ; TDE/Data Redaction/Flashback physiques non
