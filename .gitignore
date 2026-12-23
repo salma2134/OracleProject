@@ -9,3 +9,9 @@
 *.ora.bak
 backup/
 __pycache__/
+
+# Mots de passe et alias reseau generes localement
+config/secrets_local.sql
+config/local_net/
+results/tmp/
+results/logs_avant_*/

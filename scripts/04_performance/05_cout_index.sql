@@ -9,6 +9,7 @@ SET PAGESIZE 100
 SET TRIMSPOOL ON
 SET SQLBLANKLINES ON
 ALTER SESSION SET CONTAINER=ORCLPDB;
+SET SERVEROUTPUT ON SIZE UNLIMITED
 ALTER SESSION SET NLS_NUMERIC_CHARACTERS='.,';
 ALTER SESSION DISABLE PARALLEL DML;
 ALTER SESSION DISABLE PARALLEL QUERY;
@@ -69,6 +70,10 @@ DECLARE
      FORALL j IN 1..ids.COUNT
        INSERT INTO ORDERS_A(commande_id,client_id,date_commande,statut)
        VALUES(ids(j),clients(j),dts(j),states(j));
+   ELSIF which_table='COMPOSITE_ONLY' THEN
+     FORALL j IN 1..ids.COUNT
+       INSERT INTO ORDERS_C(commande_id,client_id,date_commande,statut)
+       VALUES(ids(j),clients(j),dts(j),states(j));
    ELSE
      FORALL j IN 1..ids.COUNT
        INSERT INTO ORDERS_B(commande_id,client_id,date_commande,statut)
@@ -100,20 +105,23 @@ BEGIN
  IF ids.COUNT<>10000 THEN RAISE_APPLICATION_ERROR(-20248,'Bad workload'); END IF;
  trial('WITHOUT_COMPOSITE',0);
  trial('WITH_COMPOSITE',0);
+ trial('COMPOSITE_ONLY',0);
  csv_data:='variant,run,inserted_rows,elapsed_ms,logical_reads,redo_bytes';
  FOR i IN 1..5 LOOP
     IF MOD(i,2)=1 THEN
-      trial('WITHOUT_COMPOSITE',i); trial('WITH_COMPOSITE',i);
+      trial('WITHOUT_COMPOSITE',i); trial('WITH_COMPOSITE',i); trial('COMPOSITE_ONLY',i);
     ELSE
-      trial('WITH_COMPOSITE',i); trial('WITHOUT_COMPOSITE',i);
+      trial('COMPOSITE_ONLY',i); trial('WITH_COMPOSITE',i); trial('WITHOUT_COMPOSITE',i);
     END IF;
  END LOOP;
  SELECT COUNT(*) INTO n FROM ORDERS_A;
  IF n<>200000 THEN RAISE_APPLICATION_ERROR(-20249,'A rollback mismatch'); END IF;
  SELECT COUNT(*) INTO n FROM ORDERS_B;
  IF n<>200000 THEN RAISE_APPLICATION_ERROR(-20250,'B rollback mismatch'); END IF;
- IF REGEXP_COUNT(csv_data,'[|]')<>10 THEN
-    RAISE_APPLICATION_ERROR(-20251,'Expected exactly ten exported measurements');
+ SELECT COUNT(*) INTO n FROM ORDERS_C;
+ IF n<>200000 THEN RAISE_APPLICATION_ERROR(-20252,'C rollback mismatch'); END IF;
+ IF REGEXP_COUNT(csv_data,'[|]')<>15 THEN
+    RAISE_APPLICATION_ERROR(-20251,'Expected exactly fifteen exported measurements');
  END IF;
  :cost_csv:=csv_data;
 END;
@@ -126,7 +134,7 @@ SET TRIMSPOOL ON
 COLUMN csv_line FORMAT A180
 SPOOL results/logs/performance/index_write_cost.csv REPLACE
 SELECT REGEXP_SUBSTR(:cost_csv,'[^|]+',1,LEVEL) AS csv_line
-FROM dual CONNECT BY LEVEL <= 11;
+FROM dual CONNECT BY LEVEL <= 16;
 SPOOL OFF
 COLUMN csv_line CLEAR
 SET FEEDBACK ON
@@ -148,6 +156,6 @@ SELECT 'MAIN_ORDERS' AS object_name,COUNT(*) AS total FROM ECOM_OWNER.COMMANDES
 UNION ALL SELECT 'MAIN_LINES',COUNT(*) FROM ECOM_OWNER.LIGNES_COMMANDE
 UNION ALL SELECT 'BENCH_WITHOUT',COUNT(*) FROM ORDERS_A
 UNION ALL SELECT 'BENCH_WITH',COUNT(*) FROM ORDERS_B;
-PROMPT COST_BENCHMARK_PASS_10_MEASUREMENTS
+PROMPT COST_BENCHMARK_PASS_15_MEASUREMENTS
 SPOOL OFF
 EXIT SUCCESS

@@ -10,6 +10,7 @@ SET TRIMSPOOL ON
 SET SQLBLANKLINES ON
 SET LONG 4000
 ALTER SESSION SET CONTAINER=ORCLPDB;
+SET SERVEROUTPUT ON SIZE UNLIMITED
 
 -- Measure audit records for one set-based INSERT of 10000 order lines.
 -- All writes target ECOM_AUDIT_LAB; rollback after measurement. No main data changes.

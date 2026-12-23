@@ -13,8 +13,8 @@ erDiagram
         VARCHAR2 email UK
         VARCHAR2 telephone
         VARCHAR2 adresse
+        VARCHAR2 ville
         VARCHAR2 region
-        DATE date_creation
     }
     CATEGORIES {
         NUMBER categorie_id PK
@@ -26,7 +26,7 @@ erDiagram
         NUMBER categorie_id FK
         VARCHAR2 nom
         NUMBER prix_courant
-        CHAR actif
+        NUMBER stock
     }
     COMMANDES {
         NUMBER commande_id PK
@@ -35,8 +35,9 @@ erDiagram
         VARCHAR2 statut
     }
     LIGNES_COMMANDE {
-        NUMBER commande_id PK, FK
-        NUMBER produit_id PK, FK
+        NUMBER ligne_id PK
+        NUMBER commande_id FK
+        NUMBER produit_id FK
         NUMBER quantite
         NUMBER prix_unitaire
     }

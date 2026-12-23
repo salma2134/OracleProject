@@ -10,6 +10,7 @@ SET TRIMSPOOL ON
 SET SQLBLANKLINES ON
 SET LONG 4000
 ALTER SESSION SET CONTAINER=ORCLPDB;
+SET SERVEROUTPUT ON SIZE UNLIMITED
 
 -- One-time isolated lab. Do not overwrite a partially created schema.
 SPOOL results/logs/security/05_audit_setup.log

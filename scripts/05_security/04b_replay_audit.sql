@@ -10,6 +10,7 @@ SET TRIMSPOOL ON
 SET SQLBLANKLINES ON
 SET LONG 4000
 ALTER SESSION SET CONTAINER=ORCLPDB;
+SET SERVEROUTPUT ON SIZE UNLIMITED
 
 -- New session after enabling audit. SYSDBA replays the controlled incident in LAB ONLY.
 SPOOL results/logs/security/06_audit_incident.log

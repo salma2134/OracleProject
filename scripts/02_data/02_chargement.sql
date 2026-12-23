@@ -32,7 +32,7 @@ FROM (SELECT LEVEL n FROM dual CONNECT BY LEVEL <= &nk);
 
 INSERT INTO clients(client_id,nom,prenom,email,telephone,adresse,ville,region)
 SELECT seq_clients.NEXTVAL,'Client '||n,'Prenom '||n,'client'||n||'@example.invalid',
-       NULL,NULL,
+       '+212 000 '||LPAD(n,6,'0'),n||' rue Synthetique',
        CASE MOD(n,5) WHEN 0 THEN 'Tanger' WHEN 1 THEN 'Casablanca' WHEN 2 THEN 'Rabat' WHEN 3 THEN 'Fes' ELSE 'Marrakech' END,
        CASE MOD(n,5) WHEN 0 THEN 'Tanger-Tetouan-Al Hoceima' WHEN 1 THEN 'Casablanca-Settat' WHEN 2 THEN 'Rabat-Sale-Kenitra' WHEN 3 THEN 'Fes-Meknes' ELSE 'Marrakech-Safi' END
 FROM (SELECT LEVEL n FROM dual CONNECT BY LEVEL <= &nc);

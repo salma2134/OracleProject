@@ -8,6 +8,7 @@ SET LINESIZE 240
 SET PAGESIZE 100
 SET SQLBLANKLINES ON
 ALTER SESSION SET CONTAINER=ORCLPDB;
+SET SERVEROUTPUT ON SIZE UNLIMITED
 
 -- Read only. Safe on completed database. Never recreates or drops an object.
 SPOOL results/logs/final/04_validation_finale.log

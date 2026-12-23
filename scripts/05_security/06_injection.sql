@@ -10,6 +10,7 @@ SET TRIMSPOOL ON
 SET SQLBLANKLINES ON
 SET DEFINE OFF
 ALTER SESSION SET CONTAINER=ORCLPDB;
+SET SERVEROUTPUT ON SIZE UNLIMITED
 
 -- Vulnerable version exists ONLY in a locked schema-only lab with synthetic test names.
 -- Neither PUBLIC nor any application role receives EXECUTE on it.
