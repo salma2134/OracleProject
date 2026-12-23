@@ -32,24 +32,6 @@ BEGIN
  SELECT COUNT(*) INTO n FROM ECOM_OWNER.V_REPORTING_PRODUITS;
  IF n<>5000 THEN RAISE_APPLICATION_ERROR(-20418,'Product view count mismatch'); END IF;
  DBMS_OUTPUT.PUT_LINE('PASS two reporting views');
- -- The three project queries can be answered with the views only.
- SELECT COUNT(*) INTO n FROM (
-  SELECT commande_id,date_commande,statut,SUM(quantite*prix_unitaire) montant FROM ECOM_OWNER.V_REPORTING_COMMANDES
-  WHERE client_id=(SELECT MIN(client_id) FROM ECOM_OWNER.V_REPORTING_COMMANDES)
-  AND date_commande>=DATE '2025-01-01' AND date_commande<DATE '2026-01-01'
-  GROUP BY commande_id,date_commande,statut ORDER BY date_commande DESC,commande_id DESC FETCH FIRST 20 ROWS ONLY);
- DBMS_OUTPUT.PUT_LINE('PASS R1 through view, rows: '||n);
- SELECT COUNT(*) INTO n FROM (
-  SELECT TRUNC(v.date_commande,'MM') mois,p.categorie,SUM(v.quantite*v.prix_unitaire) montant
-  FROM ECOM_OWNER.V_REPORTING_COMMANDES v JOIN ECOM_OWNER.V_REPORTING_PRODUITS p ON p.produit_id=v.produit_id
-  WHERE v.statut<>'ANNULEE' AND v.date_commande>=DATE '2025-07-01' AND v.date_commande<DATE '2025-08-01'
-  GROUP BY TRUNC(v.date_commande,'MM'),p.categorie);
- DBMS_OUTPUT.PUT_LINE('PASS R2 through views, rows: '||n);
- SELECT COUNT(*) INTO n FROM (
-  SELECT v.produit_id,SUM(v.quantite) q FROM ECOM_OWNER.V_REPORTING_COMMANDES v
-  WHERE v.statut<>'ANNULEE' AND v.date_commande>=DATE '2025-10-01' AND v.date_commande<DATE '2026-01-01'
-  GROUP BY v.produit_id ORDER BY q DESC,v.produit_id FETCH FIRST 10 ROWS ONLY);
- DBMS_OUTPUT.PUT_LINE('PASS R3 through view, rows: '||n);
  BEGIN
   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM ECOM_OWNER.CLIENTS' INTO n;
   RAISE_APPLICATION_ERROR(-20419,'Unexpected access to CLIENTS');

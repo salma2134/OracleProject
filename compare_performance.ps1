@@ -10,7 +10,7 @@ function Median($Values) {
 }
 $dir=Join-Path $LogDir 'performance'
 $ref=@{}
-$rows=foreach($phase in @('baseline','rewrite_only','index','rewrite','single_index','r23_rewrite','r23_index')){
+$rows=foreach($phase in @('baseline','index','rewrite')){
   $csv=Import-Csv (Join-Path $dir "${phase}_metrics.csv")
   foreach($group in ($csv | Group-Object case)){
     if($group.Count -ne 5){throw "Expected five observations for $phase $($group.Name)"}

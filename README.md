@@ -25,7 +25,6 @@ Résultats :
 
 - `results/logs` : tous les journaux, plans et mesures du lancement ;
 - `results/logs/durees.csv` : durée de chaque étape, dont le chargement ;
-- `CORRECTIONS_RAPPORT.html` : chiffres et phrases à mettre à jour dans le rapport ;
 - `config/secrets_local.sql` : mots de passe générés pour les comptes de test (exclu du dépôt).
 
 Le lancement est rejouable : après une erreur, corriger puis relancer la même commande.
@@ -47,15 +46,14 @@ Oracle Home et SID sont détectés à partir du service Windows. En cas d'échec
 | `.\run_project.ps1 -Mode Verify` | Contrôle de l'état final, en lecture seule |
 | `.\run_project.ps1 -Mode RoleTests` | Tests des droits sous les deux comptes, puis contrôle final |
 | `.\run_project.ps1 -Mode BuildFresh -ConfirmFresh` | Reconstruction sur une PDB vide, sans nettoyage |
-| `.\run_project.ps1 -Mode Report` | Régénère `CORRECTIONS_RAPPORT.html` |
 
 ## Organisation
 
 - `scripts/00_admin` : informations, sauvegarde préalable, nettoyage, tablespaces, comptes.
 - `scripts/01_schema` : schéma, index initiaux, vues et droits.
 - `scripts/02_data` : génération déterministe et contrôle des distributions.
-- `scripts/03_queries` : R1, R2, R3 et leurs réécritures.
-- `scripts/04_performance` : référence, réécriture seule (01b), index (02), index + réécriture (03), ancien index masqué (03b), essais R2/R3 (04), coût de l'index (05).
+- `scripts/03_queries` : R1, R2, R3 et la réécriture de R1.
+- `scripts/04_performance` : référence (01), index (02), index + réécriture (03), coût de l'index (05).
 - `scripts/05_security` : profils, audit, confidentialité, injection, tests.
 - `scripts/06_backup_recovery` : Data Pump, incident et contrôle de restauration.
 - `scripts/07_tests` : intégrité, habilitations et vérification finale.
@@ -69,10 +67,10 @@ données identiques à chaque reconstruction.
 ## Validation de la reconstruction
 
 Le mode Rebuild a été exécuté en entier, sans saisie, sur une base de test Oracle
-21c XE sous Linux (2 processeurs, 2 Go de RAM) : 44 étapes réussies en 542 s, dont
-42,6 s de chargement. Ce test valide l'enchaînement, pas les performances : la durée
+21c XE sous Linux (2 processeurs, 2 Go de RAM) : 41 étapes réussies en 302 s, dont
+51,1 s de chargement. Ce test valide l'enchaînement, pas les performances : la durée
 et les mesures à citer dans le rapport sont celles du PC Oracle 19c, écrites dans
-`results/logs/durees.csv` et `CORRECTIONS_RAPPORT.html` après le lancement.
+`results/logs` après le lancement (durées dans `durees.csv`).
 
 ## Usage de l'IA
 

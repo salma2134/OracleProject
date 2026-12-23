@@ -1,10 +1,9 @@
 [CmdletBinding()]
 param(
-  # Rebuild    : tout faire (sauvegarde de securite, nettoyage, reconstruction, mesures, rapport)
+  # Rebuild    : tout faire (sauvegarde de securite, nettoyage, reconstruction, mesures)
   # BuildFresh : reconstruction sur une base vide seulement
   # Verify / RoleTests : controles sur la base deja construite
-  # Report     : regenerer seulement le rapport a partir de results/logs
-  [ValidateSet('Rebuild','BuildFresh','Verify','RoleTests','Report')]
+  [ValidateSet('Rebuild','BuildFresh','Verify','RoleTests')]
   [string]$Mode='Verify',
   [switch]$ConfirmFresh,
   [string]$OracleHome=$env:ORACLE_HOME,
@@ -246,7 +245,7 @@ function Build-All {
   Copy-Item (Join-Path $masterLogs '03_validation_donnees.log') (Join-Path $logRoot 'phase3') -Force
   foreach($f in '00_environment','01_tablespaces','02_users','03_schema','04_indexes','05_views','06_roles_grants','07_test_schema') { Copy-Item (Join-Path $masterLogs "$f.log") (Join-Path $logRoot 'phase2') -Force }
   Run-Recovery
-  foreach($s in @('01_baseline','01b_rewrite_sans_index','02_index','03_rewrite','03b_index_redondant','04_r2_r3','05a_prepare_cout','05_cout_index')) {
+  foreach($s in @('01_baseline','02_index','03_rewrite','05a_prepare_cout','05_cout_index')) {
     Run-Admin "scripts/04_performance/$s.sql"
   }
   & (Join-Path $root 'compare_performance.ps1') | Out-Null
@@ -276,7 +275,7 @@ try {
     # Fresh log folders: results of two runs are never mixed.
     if (Test-Path $logRoot) { Rename-Item $logRoot "logs_avant_$stamp" }
   }
-  if ($Mode -ne 'Report') { New-LogFolders }
+  New-LogFolders
   switch($Mode) {
     'Verify'    { Test-Prerequisites; Run-Admin 'scripts/07_tests/04_validation_finale.sql' }
     'RoleTests' { Test-Prerequisites; Test-Roles; Run-Admin 'scripts/07_tests/04_validation_finale.sql' }
@@ -287,7 +286,6 @@ try {
       Run-Admin 'scripts/00_admin/00_nettoyage.sql'
       Build-All
     }
-    'Report'    { }
   }
   if ($Mode -in 'Rebuild','BuildFresh') {
     $durations.Add([pscustomobject]@{step='TOTAL';seconds=[math]::Round($total.Elapsed.TotalSeconds,1)})
@@ -300,7 +298,6 @@ try {
     $lines+="DATE=$(Get-Date -Format 'dd/MM/yyyy')"
     [IO.File]::WriteAllLines((Join-Path $logRoot 'environnement.txt'),[string[]]$lines,$utf8)
   }
-  if ($Mode -in 'Rebuild','BuildFresh','Report') { & (Join-Path $root 'generer_rapport.ps1') }
   Write-Host ''
   Write-Host "TERMINE : MASTER COMPLETED: $Mode; $($stepsOk.Count) completed steps" -ForegroundColor Green
   if ($Mode -in 'Rebuild','BuildFresh') { Write-Host 'Mots de passe des comptes de test : config/secrets_local.sql' }
