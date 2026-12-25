@@ -1,9 +1,9 @@
 [CmdletBinding()]
 param(
-  # Rebuild    : tout faire (sauvegarde de securite, nettoyage, reconstruction, mesures)
-  # BuildFresh : reconstruction sur une base vide seulement
-  # Verify / RoleTests : controles sur la base deja construite
-  [ValidateSet('Rebuild','BuildFresh','Verify','RoleTests')]
+  # BuildFresh : reconstruction sur une PDB vide seulement (garde-fou 00_guard_fresh.sql)
+  # Verify (defaut) / RoleTests : controles en lecture seule sur la base deja construite
+  # Aucun mode ne supprime les comptes, roles, tablespaces ou donnees existants.
+  [ValidateSet('BuildFresh','Verify','RoleTests')]
   [string]$Mode='Verify',
   [switch]$ConfirmFresh,
   [string]$OracleHome=$env:ORACLE_HOME,
@@ -50,9 +50,31 @@ function New-LogFolders {
   }
   New-Item -ItemType Directory -Force $masterLogs | Out-Null
   New-Item -ItemType Directory -Force $tmpDir | Out-Null
+  Protect-LocalFile $tmpDir
 }
 function Local-Auth { Remove-Item Env:TNS_ADMIN -ErrorAction SilentlyContinue }
 function Net-Auth { $env:TNS_ADMIN=$script:net }
+
+function Protect-LocalFile([string]$Path) {
+  # Restrict a local file or folder containing passwords to the current account.
+  try {
+    if ($onWindows) {
+      $me=[Security.Principal.WindowsIdentity]::GetCurrent().Name
+      & icacls.exe $Path /inheritance:r /grant:r "${me}:(F)" '*S-1-5-18:(F)' '*S-1-5-32-544:(F)' | Out-Null
+    } else {
+      if (Test-Path $Path -PathType Leaf) { & chmod 600 $Path } else { & chmod 700 $Path }
+    }
+  } catch { Write-Host "    Attention : permissions non restreintes sur $Path" -ForegroundColor Yellow }
+}
+function Archive-PreviousLogs {
+  # Copy the previous run's logs before anything overwrites them. Never touches evidence_20261222.
+  if ((Test-Path $logRoot) -and (Get-ChildItem $logRoot -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1)) {
+    $dest=Join-Path $root "results/logs_archive/logs_$stamp"
+    New-Item -ItemType Directory -Force $dest | Out-Null
+    Copy-Item (Join-Path $logRoot '*') $dest -Recurse -Force
+    Write-Host "    Anciens journaux preserves dans results/logs_archive/logs_$stamp" -ForegroundColor DarkGray
+  }
+}
 
 # Runs one native command, keeps its output in a log, never stops on stderr text (Windows PowerShell 5.1).
 function Invoke-Native {
@@ -125,6 +147,7 @@ function New-Secrets {
     $lines+="DEFINE $n = $p"
   }
   [IO.File]::WriteAllLines($secretsFile,[string[]]$lines,$ascii)
+  Protect-LocalFile $secretsFile
 }
 function Run-DataPump {
   param([string]$Exe,[string]$User,[string]$SecretName,[string[]]$Parameters,[string]$ServerLog)
@@ -137,6 +160,7 @@ function Run-DataPump {
   $par=Join-Path $tmpDir 'datapump.par'
   try {
     [IO.File]::WriteAllLines($par,[string[]](@("USERID=$User/$(Get-Secret $SecretName)@ECOM_PDB")+$Parameters),$ascii)
+    Protect-LocalFile $par
     $out=Invoke-Native $Exe @('PARFILE=results/tmp/datapump.par') (Join-Path $masterLogs "console_$name")
   } finally { Remove-Item -LiteralPath $par -Force -ErrorAction SilentlyContinue }
   if ($nativeCode -ne 0) { Show-Tail $out 25; throw "Data Pump code $nativeCode ; voir $ServerLog" }
@@ -232,8 +256,9 @@ function Test-Lockout {
   Add-Duration 'Verrouillage (6 tentatives)' $w
 }
 function Build-All {
-  New-Secrets
+  # Guard first: on a non-empty PDB nothing is created and secrets_local.sql is untouched.
   Run-Admin 'scripts/00_admin/00_guard_fresh.sql'
+  New-Secrets
   Run-Admin 'scripts/00_admin/00_environment.sql'
   Run-Admin 'scripts/00_admin/01_tablespaces.sql'
   Run-Admin 'scripts/00_admin/02_users.sql'
@@ -263,31 +288,20 @@ function Build-All {
 Push-Location $root
 $total=[Diagnostics.Stopwatch]::StartNew()
 try {
-  if ($Mode -in 'Rebuild','BuildFresh') {
-    if ($Mode -eq 'BuildFresh' -and -not $ConfirmFresh) { throw 'BuildFresh demande -ConfirmFresh et une ORCLPDB sans objets du projet.' }
-    if ($Mode -eq 'Rebuild' -and -not $ConfirmFresh) {
-      Write-Host ''
-      Write-Host 'Ce script SUPPRIME puis reconstruit les objets du projet (ECOM_*) dans ORCLPDB.' -ForegroundColor Yellow
-      Write-Host 'Si le projet existe deja, une sauvegarde Data Pump est faite avant.' -ForegroundColor Yellow
-      if ((Read-Host 'Taper OUI pour continuer') -cne 'OUI') { throw 'Annule par l''utilisateur. Rien n''a ete modifie.' }
-    }
+  if ($Mode -eq 'BuildFresh') {
+    if (-not $ConfirmFresh) { throw 'BuildFresh demande -ConfirmFresh et une ORCLPDB sans objets du projet.' }
     Test-Prerequisites
-    # Fresh log folders: results of two runs are never mixed.
+    # Fresh log folder for the new run; the old one is kept as logs_avant_<stamp>.
     if (Test-Path $logRoot) { Rename-Item $logRoot "logs_avant_$stamp" }
   }
+  Archive-PreviousLogs
   New-LogFolders
   switch($Mode) {
     'Verify'    { Test-Prerequisites; Run-Admin 'scripts/07_tests/04_validation_finale.sql' }
     'RoleTests' { Test-Prerequisites; Test-Roles; Run-Admin 'scripts/07_tests/04_validation_finale.sql' }
     'BuildFresh'{ Build-All }
-    'Rebuild'   {
-      Run-Admin 'scripts/00_admin/00_sauvegarde_avant.sql' -Parameters @($stamp)
-      Show-Tail ($lastOutput | Where-Object { $_ -match 'SAFETY' }) 1
-      Run-Admin 'scripts/00_admin/00_nettoyage.sql'
-      Build-All
-    }
   }
-  if ($Mode -in 'Rebuild','BuildFresh') {
+  if ($Mode -eq 'BuildFresh') {
     $durations.Add([pscustomobject]@{step='TOTAL';seconds=[math]::Round($total.Elapsed.TotalSeconds,1)})
     $durations | Export-Csv (Join-Path $logRoot 'durees.csv') -NoTypeInformation -Encoding UTF8
     $lines=@($info.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" })
@@ -300,11 +314,11 @@ try {
   }
   Write-Host ''
   Write-Host "TERMINE : MASTER COMPLETED: $Mode; $($stepsOk.Count) completed steps" -ForegroundColor Green
-  if ($Mode -in 'Rebuild','BuildFresh') { Write-Host 'Mots de passe des comptes de test : config/secrets_local.sql' }
+  if ($Mode -eq 'BuildFresh') { Write-Host 'Mots de passe des comptes de test : config/secrets_local.sql' }
 } catch {
   Write-Host ''
   Write-Host "ARRET : $_" -ForegroundColor Red
-  Write-Host 'Corriger puis relancer la meme commande : elle repart de zero.' -ForegroundColor Yellow
+  Write-Host 'Corriger la cause puis relancer. Apres un BuildFresh interrompu, creez une nouvelle PDB vide : le garde-fou refuse de reconstruire sur des objets partiels.' -ForegroundColor Yellow
   $script:failed=$true
 } finally {
   if (Test-Path $masterLogs) { [IO.File]::WriteAllLines((Join-Path $masterLogs 'completed_steps.txt'),[string[]]$stepsOk.ToArray(),$utf8) }

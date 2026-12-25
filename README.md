@@ -11,23 +11,37 @@ CDB ORCL, PDB ORCLPDB, SID ORCL, service ORCLPDB sur localhost:1521.
 ## Lancer tout le projet
 
 1. Copier ce dossier sur le PC où Oracle est installé, par exemple `C:\projet_oracle`.
-2. Double-cliquer sur `LANCER_TOUT.bat`, puis taper `OUI`.
-3. Attendre le message `TERMINE : MASTER COMPLETED: Rebuild`. Aucune autre saisie n'est demandée.
+2. Double-cliquer sur `LANCER_TOUT.bat` : il lance une **vérification en lecture seule**
+   de la base existante. Aucune saisie n'est demandée, rien n'est supprimé ni reconstruit.
+3. Attendre le message `TERMINE : MASTER COMPLETED: Verify`.
 
-En PowerShell, la commande équivalente est `.\run_project.ps1 -Mode Rebuild`.
+En PowerShell, les modes disponibles sont :
 
-**Attention : ce mode supprime puis recrée les objets du projet** (comptes `ECOM_*`,
-rôles, profil, politiques d'audit et tablespaces `TS_ECOM_*`) dans ORCLPDB. Si le
-schéma existe déjà, une sauvegarde Data Pump `ECOM_AVANT_<date>.dmp` est faite avant,
-dans `DATA_PUMP_DIR`. En cas d'échec de cette sauvegarde, rien n'est supprimé.
+| Commande | Effet |
+|---|---|
+| `.\run_project.ps1 -Mode Verify` (défaut) | Contrôle de l'état final, en lecture seule |
+| `.\run_project.ps1 -Mode RoleTests` | Tests des droits sous les deux comptes, puis contrôle final |
+| `.\run_project.ps1 -Mode BuildFresh -ConfirmFresh` | Reconstruction complète **sur une PDB vide uniquement** |
+
+**Sécurité : aucun mode ne supprime les comptes, rôles, tablespaces ou données existants.**
+Le mode `BuildFresh` commence par un garde-fou (`scripts/00_admin/00_guard_fresh.sql`) :
+si un objet du projet existe déjà, il s'arrête sans rien créer ni supprimer, et il faut
+utiliser `Verify` ou `RoleTests`. Pour reconstruire, il faut donc d'abord créer une PDB
+vide nommée `ORCLPDB` (opération manuelle, hors script), puis lancer `BuildFresh`.
 
 Résultats :
 
-- `results/logs` : tous les journaux, plans et mesures du lancement ;
-- `results/logs/durees.csv` : durée de chaque étape, dont le chargement ;
-- `config/secrets_local.sql` : mots de passe générés pour les comptes de test (exclu du dépôt).
+- `results/logs` : journaux, plans et mesures du lancement ;
+- avant chaque lancement, les anciens journaux sont copiés dans
+  `results/logs_archive/logs_<horodatage>` ; `results/evidence_20261222` n'est jamais modifié ;
+- `results/logs/durees.csv` : durée de chaque étape, dont le chargement (mode BuildFresh) ;
+- `config/secrets_local.sql` : mots de passe générés pour les comptes de test.
+  Ce fichier est exclu du dépôt (`.gitignore`) et ses permissions sont limitées au
+  compte Windows courant ; le fichier temporaire Data Pump contenant un mot de passe
+  est lui aussi protégé et supprimé après chaque appel. Ne jamais publier ces fichiers.
 
-Le lancement est rejouable : après une erreur, corriger puis relancer la même commande.
+En cas d'échec d'un `BuildFresh`, la PDB contient des objets partiels : corriger la cause,
+créer une nouvelle PDB vide, puis relancer. `Verify` et `RoleTests` sont relançables tels quels.
 
 ## Prérequis
 
@@ -37,19 +51,11 @@ Le lancement est rejouable : après une erreur, corriger puis relancer la même 
 - Audit actif (`audit_trail` différent de `NONE`), valeur habituelle d'une installation standard.
 
 Oracle Home et SID sont détectés à partir du service Windows. En cas d'échec :
-`.\run_project.ps1 -Mode Rebuild -OracleHome 'C:\chemin\dbhome_1' -OracleSid ORCL`.
-
-## Autres modes
-
-| Commande | Effet |
-|---|---|
-| `.\run_project.ps1 -Mode Verify` | Contrôle de l'état final, en lecture seule |
-| `.\run_project.ps1 -Mode RoleTests` | Tests des droits sous les deux comptes, puis contrôle final |
-| `.\run_project.ps1 -Mode BuildFresh -ConfirmFresh` | Reconstruction sur une PDB vide, sans nettoyage |
+`.\run_project.ps1 -Mode Verify -OracleHome 'C:\chemin\dbhome_1' -OracleSid ORCL`.
 
 ## Organisation
 
-- `scripts/00_admin` : informations, sauvegarde préalable, nettoyage, tablespaces, comptes.
+- `scripts/00_admin` : informations, garde-fou « base vide », tablespaces, comptes.
 - `scripts/01_schema` : schéma, index initiaux, vues et droits.
 - `scripts/02_data` : génération déterministe et contrôle des distributions.
 - `scripts/03_queries` : R1, R2, R3 et la réécriture de R1.
@@ -64,13 +70,18 @@ Volumes par défaut : 20 000 clients, 30 catégories, 5 000 produits, 200 000 co
 et 600 000 lignes. Les graines fixes (`ORA_HASH`, `DBMS_RANDOM.SEED`) rendent les
 données identiques à chaque reconstruction.
 
-## Validation de la reconstruction
+## Environnements de test : ne pas confondre
 
-Le mode Rebuild a été exécuté en entier, sans saisie, sur une base de test Oracle
-21c XE sous Linux (2 processeurs, 2 Go de RAM) : 41 étapes réussies en 302 s, dont
-51,1 s de chargement. Ce test valide l'enchaînement, pas les performances : la durée
-et les mesures à citer dans le rapport sont celles du PC Oracle 19c, écrites dans
-`results/logs` après le lancement (durées dans `durees.csv`).
+| Test | Environnement | Ce qu'il prouve |
+|---|---|---|
+| Mesures du rapport (parties 1 à 4) | PC de Salma : Oracle 19c EE 19.3 Windows, CDB `ORCL` / PDB `ORCLPDB`, le 22/12/2026 | Les résultats chiffrés du rapport (preuves dans `results/evidence_20261222`) |
+| Reconstruction automatique complète (`BuildFresh`) | Base de test Oracle XE 21c Linux hors PC étudiant : 39 étapes en 205 s, dont 47,1 s de chargement | Que les scripts s'enchaînent seuls sur une base vide ; **pas** les performances 19c |
+| Validation du nouveau lanceur sur 19c Windows | PC de Salma, après fusion de cette branche : `Verify` puis `RoleTests` sur la base existante | Que le lanceur fonctionne sur leur Oracle 19c, sans rien détruire |
+
+Le `BuildFresh` complet sur Oracle 19c Windows reste à exécuter sur une PDB vide
+`ORCLPDB` neuve. Tant qu'il n'a pas été fait, ne pas écrire dans le rapport que la
+reconstruction a été validée sur 19c, et ne pas citer les durées du test 21c Linux
+comme des résultats du projet.
 
 ## Usage de l'IA
 

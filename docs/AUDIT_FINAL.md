@@ -18,7 +18,7 @@
 | Audit | 2 DELETE, 1 UPDATE sur laboratoire isolé, auteur SYS, poste, heure, texte SQL ; 10 000 lignes, 1 trace, 382 + 26 caractères | Validé |
 | Données personnelles | Lecture directe CLIENTS refusée ORA-00942 ; 5 régions agrégées (4 000 chacune) ; 3 vues autorisées sans identifiants directs | Validé ; client_id dans V_REPORTING_COMMANDES est un identifiant indirect nécessaire à R1 |
 | Injection | Nom normal 1/1, injection 20 000/0 ; exécution version sûre par opérateur, accès version vulnérable refusé | Validé |
-| Script maître et reconstruction | Orchestrateur Rebuild, BuildFresh, Verify et RoleTests, paramètres observés remplacés par contrôles dynamiques | Rebuild complet réussi (41 étapes) sur une base de test 21c XE Linux ; à lancer une fois sur le PC 19c pour obtenir les preuves finales |
+| Script maître et reconstruction | Orchestrateur à 3 modes : BuildFresh (PDB vide uniquement, garde-fou en tête), Verify (défaut, lecture seule), RoleTests ; aucun mode ne supprime d'objets existants | BuildFresh complet réussi (39 étapes, 205 s) sur une base de test 21c XE Linux ; sur le PC 19c : Verify et RoleTests à exécuter, BuildFresh à valider sur une PDB vide neuve |
 | Rapport / soutenance | À finaliser avec noms du binôme et preuves | Restant |
 
 ## Résultats détaillés des performances
@@ -51,7 +51,7 @@ incluant les opérations humaines et les contrôles, à distinguer du job import
   d'audit calculent le mois ciblé à partir de la base principale.
 - Les dates T0/T1 d'une nouvelle récupération sont journalisées, pas reprises
   depuis les dates du 22 décembre. Export/import automatisés, mots de passe
-  générés dans `config/secrets_local.sql` (exclu du dépôt). Les archives de récupération d'origine restent inchangées.
+  générés dans `config/secrets_local.sql` (exclu du dépôt, permissions limitées au compte Windows courant). Les archives de récupération d'origine restent inchangées.
 - En fin de reconstruction les privilèges temporaires Data Pump sont retirés,
   les clones sont verrouillés ; la base actuelle n'est pas modifiée.
 - Deux tests par vrais comptes ont été ajoutés (DML permis/rollback, DML refusés).
@@ -61,9 +61,12 @@ incluant les opérations humaines et les contrôles, à distinguer du job import
 - Le ZIP reçu ne contenait pas de captures ni de config réseau ; un exemple
   local de config réseau est fourni. Ajouter les captures depuis le PC.
 - Le chargement FORALL et l'orchestrateur complet ont été exécutés d'un seul
-  coup sur la base de test. Rebuild sauvegarde, nettoie puis reconstruit : il est
-  relançable, y compris après un arrêt en cours de route. BuildFresh refuse
-  toujours un conflit sans rien supprimer.
+  coup sur la base de test 21c XE Linux. Le mode destructif qui supprimait puis
+  reconstruisait les objets a été retiré : BuildFresh refuse tout conflit sans
+  rien supprimer ni créer, et Verify/RoleTests ne modifient pas la base.
+- Les environnements sont distingués : mesures du rapport sur Oracle 19c Windows
+  (22/12/2026), test d'enchaînement complet sur 21c XE Linux, validation du
+  lanceur sur 19c encore à exécuter après fusion.
 
 ## Références techniques
 
